@@ -1,58 +1,82 @@
-"use client"
+import Link from "next/link";
+import Image from "next/image";
+import { getServerSession } from "next-auth";
+import { redirect } from "next/navigation";
+import { getAccountOverview } from "@/lib/accountOverview";
+import { copy, locale } from "@/lib/language";
+import { resetAllowanceNote, vipPlans } from "@/lib/vipPlans";
+import { getLanguage } from "@/lib/serverLanguage";
+import { authOptions } from "@/lib/auth";
+import { getImage } from "@/app/_utils/characterAvatarReturn";
+import defaultAvatar from "@/public/img/avatars/avatar.jpg";
+import SignOutButton from "./signOutButton";
 
-import { getSession } from "next-auth/react";
-import { useState } from "react"
-import { toast } from "react-toastify"
+export const metadata = { title: "Minha conta" };
 
 
-export default function Account() {
-    const [oldPassword, setOldPassword] = useState("");
-    const [newPassword, setNewPassword] = useState("");
-    const [repeatNewPassword, setRepeatNewPassword] = useState("");
-    const [loginName, setLoginName] = useState("")
+export default async function AccountPage() {
+  const session = await getServerSession(authOptions);
+  if (!session?.user.id) redirect("/login");
 
-    //set lognName
-    async function setName(){
-        const session = await getSession();
-        setLoginName(session?.user.username!)
-    }
-
-    //request to change password
-    async function changePassword(e: React.MouseEvent<HTMLElement>){
-        e.preventDefault()
-        await setName();
-        const result = await fetch(`${process.env.NEXT_PUBLIC_URL}/api/account/changepassword`, {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                name: loginName,
-                oldPassword: oldPassword,
-                newPassword: newPassword,
-                repeatNewPassword: repeatNewPassword
-            })
-        })
-        const body = await result.json()
-        if(result.ok){
-            toast.success(body.message)
-            setOldPassword("");
-            setNewPassword("");
-            setRepeatNewPassword("");
-        } else {
-            toast.error(body.message)
-        }
-    }
+  const [language, overview] = await Promise.all([getLanguage(), getAccountOverview(session.user.id).catch(() => undefined)]);
+  const t = (pt: string, en: string, es: string) => copy(language, pt, en, es);
+  const plans = vipPlans(language);
+  const formatNumber = new Intl.NumberFormat(locale[language]);
+  if (overview === null) redirect("/login");
 
   return (
-    <div className="flex flex-col mt-10 items-center  w-full">
-        <h1 className="font-bold text-2xl text-primary mb-8">Change Password</h1>
-        <form className="flex flex-col gap-10 w-56 items-center text-center">
-            <input onChange={(e) => setOldPassword(e.target.value)} value={oldPassword} className="text-center bg-inherit border-b-2 border-slate-400 text-lg p-2 outline-none text-primary invalid:border-red-500" type="password" name="oldPassword" id="oldPassword" placeholder="old password" minLength={8}/>
-            <input onChange={(e) => setNewPassword(e.target.value)} value={newPassword} className="text-center bg-inherit border-b-2 border-slate-400 text-lg p-2 outline-none text-primary invalid:border-red-500" type="password" name="newPassword" id="newPassword" placeholder="new password" minLength={8}/>
-            <input onChange={(e) => setRepeatNewPassword(e.target.value)} value={repeatNewPassword} className="text-center bg-inherit border-b-2 border-slate-400 text-lg p-2 outline-none text-primary invalid:border-red-500" type="password" name="repeatNewPassword" id="repeatNewPassword" placeholder="repeat new password" minLength={8}/>
-            <button onClick={(e) => changePassword(e)} className="bg-secondary/[0.6] px-5 p-3 rounded-xl w-5/6 text-lg text-primary hover:bg-secondary/[0.9]">Change Password</button>
-        </form>
+    <div className="portal-stack">
+      <section className="panel page-intro">
+        <div>
+          <h1>{t("Minha conta", "My account", "Mi cuenta")}</h1>
+          <p>{t("Conectado como", "Signed in as", "Conectado como")} <strong>{session.user.username}</strong></p>
+        </div>
+        <div className="actions"><a href="/game" className="gold-button">{t("Jogar", "Play", "Jugar")}</a><SignOutButton /></div>
+      </section>
+
+      {overview ? (
+        <>
+          <dl className="balance-grid" aria-label={t("Plano e saldos da conta", "Account plan and balance", "Plan y saldo de la cuenta")}>
+            <div><dt>Plano VIP</dt><dd>{plans[overview.account.vip]?.name ?? t("Indisponível", "Unavailable", "No disponible")}</dd>
+              {overview.account.vip === 0 && <dd className="balance-action"><Link className="gold-button" href="/vip">{t("Tornar-se VIP", "Become VIP", "Hazte VIP")}</Link></dd>}
+            </div>
+            {plans[overview.account.vip] && <div><dt>WCoin / reset</dt><dd>{plans[overview.account.vip].coins} · {t("Máximo diário", "Daily cap", "Máximo diario")} {plans[overview.account.vip].cap}</dd><dd>{resetAllowanceNote(language)}</dd></div>}
+            <div><dt>WCoin C</dt><dd>{formatNumber.format(overview.account.wcoinC)}</dd></div>
+          </dl>
+          <section className="panel" aria-labelledby="characters-title">
+            <h2 id="characters-title">{t("Meus personagens", "My characters", "Mis personajes")}</h2>
+            {overview.characters.length === 0 ? <p>{t("Você ainda não tem personagens. Crie o primeiro no jogo.", "You have no characters yet. Create one in the game.", "Aún no tienes personajes. Crea uno en el juego.")}</p> :
+              <ul className="character-grid">
+                {overview.characters.map(character => (
+                  <li key={character.id} className="character-card">
+                    <div className="character-card-heading">
+                      <Image
+                        alt=""
+                        src={getImage(character.classId ?? "") ?? defaultAvatar}
+                        width={72}
+                        height={72}
+                        className="character-portrait"
+                      />
+                      <div>
+                        <h3>{character.name}</h3>
+                        {character.className && <p>{character.className}</p>}
+                      </div>
+                    </div>
+                    <dl className="character-stats">
+                      <div><dt>{t("Nível", "Level", "Nivel")}</dt><dd>{formatNumber.format(character.level)}</dd></div>
+                      <div><dt>Master</dt><dd>{formatNumber.format(character.master)}</dd></div>
+                      <div><dt>Resets</dt><dd>{formatNumber.format(character.resets)}</dd></div>
+                    </dl>
+                    <dl className="character-stats character-ranks">
+                      <div><dt>{t("Ranking geral", "Overall rank", "Ranking general")}</dt><dd>{character.overall === null ? "—" : `#${formatNumber.format(character.overall)}`}</dd></div>
+                      <div><dt>{t("Ranking da classe", "Class rank", "Ranking de clase")}</dt><dd>{character.classRank === null ? "—" : `#${formatNumber.format(character.classRank)}`}</dd></div>
+                    </dl>
+                  </li>
+                ))}
+              </ul>}
+          </section>
+        </>
+      ) : <p className="panel" role="status">{t("Os dados da conta estão temporariamente indisponíveis.", "Account data is temporarily unavailable.", "Los datos de la cuenta no están disponibles temporalmente.")}</p>}
     </div>
-  )
+  );
 }

@@ -1,4 +1,4 @@
-import { News } from '@/app/_models/news';
+import type { News } from '@/app/_models/news';
 import { prisma } from '@/lib/prisma'
 import React from 'react'
 import NewsCard from './(components)/NewsCard';

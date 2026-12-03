@@ -2,13 +2,13 @@ import GuildMember from "@/app/_models/guildMemeber";
 import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 
-export async function GET(req: NextRequest,{ params } : { params : { guildName: string}}) {
+export async function GET(req: NextRequest,{ params } : { params: Promise<{ guildName: string }> }) {
     try {
         //find all the guild members
         const guildMembers = await prisma.guildMember.findMany({
             where: {
                 Guild: {
-                    Name: params.guildName
+                    Name: (await params).guildName
                 }
             },
             include: {

@@ -1,54 +1,30 @@
-import './globals.css'
-import type { Metadata } from 'next'
-import { Lora } from 'next/font/google'
-import Navbar from './_components/(navbar)/Navbar'
-import SecondaryNav from './_components/(navbar)/SecondaryNav'
-import Footer from './_components/(footer)/Footer'
-import Section1 from './_components/(sections)/(section1NewsAndUserPanel)/Section1'
-import { ToastContainer } from 'react-toastify'
-import 'react-toastify/dist/ReactToastify.css'
-import ServerStatistics from './_components/(sections)/(Section2MainAndRankings)/ServerStatistics'
-import TopPlayers from './_components/(sections)/(Section2MainAndRankings)/TopPlayers'
-import TopGuilds from './_components/(sections)/(Section2MainAndRankings)/TopGuilds'
-
-const lora = Lora({
-  subsets: ['latin'],
-  weight: '400'
-})
+import "./globals.css";
+import type { Metadata } from "next";
+import { locale } from "@/lib/language";
+import { serverZone } from "@/lib/serverFacts";
+import { getLanguage } from "@/lib/serverLanguage";
+import { PortalLanguage } from "./_components/portalLanguage";
+import Navbar from "./_components/(navbar)/Navbar";
+import { AlphaNotice } from "./_components/alphaNotice";
+import { ReleaseNotes } from "./_components/releaseNotes";
 
 export const metadata: Metadata = {
-  title: 'OpenMU Web',
-  description: 'Created by mamflo',
-}
+  title: { default: "Mekka MU Online", template: "%s | Mekka MU Online" },
+  description: "Portal oficial do Mekka MU Online. Consulte as regras, o ranking e jogue pelo navegador.",
+  icons: { icon: "/img/mekka-mu-online-classica.png" },
+};
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const [language, zone] = await Promise.all([getLanguage(), serverZone().catch(() => null)]);
   return (
-    <html lang="en">
-      <body className={`${lora.className} m-0 flex flex-col items-center w-full bg-[url('~/public/img/bg-header.jpg')] bg-top bg-no-repeat`}>
-        <Navbar />
-        <SecondaryNav />
-        <div className="w-[1250px] pb-10 justify-center content-center mt-[120px] bg-oceanic/[0.7] z-10 shadow-2xl shadow-slate-600 -mb-52">
-          <Section1 />
-          <div className="w-full h-2/3  flex justify-between gap-2">
-            {children}
-            <div className="flex flex-col w-1/3 h-max gap-2">
-              <ServerStatistics />
-              <TopPlayers />
-              <TopGuilds />
-            </div>
-          </div> 
-        </div>
-        <Footer />
-        <ToastContainer position='top-right'
-          autoClose={3000}
-          closeOnClick
-          pauseOnHover
-          theme='light'/>
+    <html lang={locale[language]}>
+      <body>
+        <Navbar language={language} zone={zone} />
+        <AlphaNotice language={language} />
+        <main className="site-width site-main"><PortalLanguage language={language}>{children}</PortalLanguage></main>
+        <footer className="site-width site-footer">Mekka MU Online</footer>
+        <ReleaseNotes language={language} />
       </body>
     </html>
-  )
+  );
 }

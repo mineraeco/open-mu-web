@@ -3,9 +3,9 @@ import { prisma } from "@/lib/prisma";
 import { getServerSession } from "next-auth";
 import { NextRequest, NextResponse } from "next/server";
 
-export async function DELETE(req: NextRequest, {params}: {params: {id: string}}){
+export async function DELETE(req: NextRequest, {params}: {params: Promise<{id: string}>}){
     try {
-        const  id = params.id;
+        const  id = (await params).id;
         let gmName;
 
         const GM_ROLE_CODE = 32;

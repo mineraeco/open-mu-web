@@ -55,3 +55,20 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 
 
+
+## Portal Mekka MU
+
+A home serve o portal em `/`. O botão Jogar é um link normal para `/game`, servido pelo cliente existente. As páginas públicas são `/info`, `/events`, `/vip`, `/guides`, `/ranking`, `/login` e `/register`. A sessão do portal abre `/account`.
+
+Para testar localmente, instale com `npm ci`, configure as variáveis abaixo e execute `npm run dev`. O login e o ranking exigem um PostgreSQL de teste com o esquema atual do OpenMU. O cadastro deve apontar para uma instância de teste do serviço existente, com o gatilho `welcome_bronze` instalado.
+
+| Variável | Valor |
+| --- | --- |
+| `DATABASE_URL` | Conexão do OpenMU com acesso de leitura apenas às colunas usadas em `lib/auth.ts`, `lib/ranking.ts`, `lib/accountOverview.ts` e `lib/serverFacts.ts`. |
+| `NEXTAUTH_URL` | Origem do portal, incluindo porta no teste local. |
+| `NEXTAUTH_SECRET` | Segredo aleatório exclusivo do ambiente. |
+| `MEKKA_REGISTER_ORIGIN` | Origem do serviço de cadastro para teste local. |
+| `MEKKA_GAME_API_ORIGIN` | Origem interna do OpenMU com `/api/world-activities/0`, para ler chefes e fases ao vivo. |
+| `MEKKA_GAME_ORIGIN` | Origem do jogo para testar o link `/game` fora do proxy. |
+
+No domínio público, o Caddy deve encaminhar ao portal as rotas acima, `/guides/*`, `/account`, `/api/auth/*`, `/_next/*` e a imagem da marca. A rota `/` com Upgrade WebSocket continua no jogo. `/game`, os arquivos do cliente, `/api/register` e `/api/market/*` seguem no encaminhamento existente. Defina `MEKKA_TRUST_PORTAL_PROXY=1` e sobrescreva `X-Mekka-Client-IP` no Caddy com o endereço do cliente. O callback de login limita tentativas por IP nessa configuração. Use um segredo exclusivo e mantenha o PostgreSQL e a porta do portal na rede interna.

@@ -4,17 +4,17 @@ import NewsComplete from '@/app/_models/NewsComplete'
 import { prisma } from '@/lib/prisma'
 import React from 'react'
 
-export default async function page({params} : {params: {id: string}}) {
+export default async function page({params} : {params: Promise<{id: string}>}) {
     //used to test the validity of regex
     const uuidRegex = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$/;
 
 
     let news: NewsComplete | null = null;
     try {
-        if(uuidRegex.test(params.id)){
+        if(uuidRegex.test((await params).id)){
             news = await prisma.openMuWeb_News.findFirst({
                 where: {
-                    id: params.id
+                    id: (await params).id
                 }
             })
         }

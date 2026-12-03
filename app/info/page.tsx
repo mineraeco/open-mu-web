@@ -1,36 +1,52 @@
-import React from 'react'
-import Image from "next/image"
-import img from "@/public/img/img-util.jpg"
+import Link from "next/link";
+import { copy } from "@/lib/language";
+import { getLanguage } from "@/lib/serverLanguage";
+import { resetAllowanceNote, vipPlans } from "@/lib/vipPlans";
 
-export default function Info() {
+export default async function Info() {
+  const language = await getLanguage();
+  const t = (pt: string, en: string, es: string) => copy(language, pt, en, es);
+  const commands = [
+    ["/resetinfo", t("Exibe os requisitos do próximo reset.", "Shows the next reset requirements.", "Muestra los requisitos del próximo reset.")],
+    ["/reset", t("Reseta o personagem quando ele atende aos requisitos.", "Resets your character when eligible.", "Reinicia el personaje al cumplir los requisitos.")],
+    ["/resetmaster", t("Devolve os pontos Master para redistribuição (VIP).", "Refunds Master points for redistribution (VIP).", "Devuelve los puntos Master para redistribuirlos (VIP).")],
+    ["/resetstats", t("Devolve os pontos de atributos para redistribuição (Ouro).", "Refunds stat points for redistribution (Gold).", "Devuelve los puntos de atributos para redistribuirlos (Oro).")],
+    ["/add str 100", t("Adiciona 100 pontos em Força.", "Adds 100 points to Strength.", "Añade 100 puntos a Fuerza.")],
+    ["/add agi 100", t("Adiciona 100 pontos em Agilidade.", "Adds 100 points to Agility.", "Añade 100 puntos a Agilidad.")],
+    ["/add vit 100", t("Adiciona 100 pontos em Vitalidade.", "Adds 100 points to Vitality.", "Añade 100 puntos a Vitalidad.")],
+    ["/add ene 100", t("Adiciona 100 pontos em Energia.", "Adds 100 points to Energy.", "Añade 100 puntos a Energía.")],
+    ["/add cmd 100", t("Adiciona 100 pontos em Comando para Dark Lord.", "Adds 100 points to Command for Dark Lord.", "Añade 100 puntos a Comando para Dark Lord.")],
+  ];
+  const rewards = [[t("1 a 100", "1 to 100", "1 a 100"),500],[t("101 a 200", "101 to 200", "101 a 200"),300],[t("201 a 500", "201 to 500", "201 a 500"),100],[t("501 em diante", "501 and up", "501 en adelante"),0]];
   return (
-    <div className='flex flex-col text-center gap-2 mt-5 px-20 text-primary w-2/3'>
-      <Image className='' src={img} alt='img_mu_online' />
-      <h1 className='mt-10 font-bold text-3xl text-primary mb-4'>Server Information</h1>
-      <p>Season: 6 Episode 3</p>
-      <p>
-        <span>Experience:</span>  500x
-      </p>
-      <p>
-        <span>Drop Rate Excellent:</span> 50%
-      </p>
-      <p><span>Drpo Rate Zen:</span> 70%</p>
-      <p>
-        <span>Party Bonus Exp: </span> 25%, 30%, 50%
-      </p>
-      <p><span>Elf Soldier Buff:</span> Up to level 250 and 1 reset.</p>
-      <p><span>Limited Connections:</span> Maximum of 2 accounts on same IP/HWID.</p>
-      <p>Shops for a low exp server.</p>
-      <p className='whitespace-normal'>Play2Win System: No Web-Shop, no Cash-Shop, only VIP System (without VIP Server) & Web-Credits for Premium Modules.</p>
-      <div className='mt-8'>
-          <span className='text-xl font-semibold'>MU Introduction</span> <br />
-          <br />
-          <p className='whitespace-normal'>
-            MU Online, produced by Webzen Inc is a full 3D MMORPG which is one of the leading online games developed in Korea.
-            MU is a highly involved fantasy RPG based on the legendary Continent of MU.
-            MU established a basic frame of various online games and other following games and regarded as a pioneer of 3D MMORPG.
-          </p>
+    <div className="portal-stack">
+      <section className="panel page-intro">
+        <div><h1>{t("Informações do servidor", "Server information", "Información del servidor")}</h1><p>Season 6</p></div>
+        <div className="actions"><a className="gold-button" href="/game">{t("Jogar", "Play", "Jugar")}</a><Link href="/vip">{t("Planos VIP", "VIP plans", "Planes VIP")}</Link></div>
+      </section>
+      <div className="info-grid">
+        <section className="panel" aria-labelledby="vip-title">
+          <h2 id="vip-title">{t("Nível para reset por plano", "Reset level by plan", "Nivel de reset por plan")}</h2>
+          <table className="ranking-table">
+            <thead><tr><th>{t("Plano", "Plan", "Plan")}</th><th>{t("Nível mínimo", "Minimum level", "Nivel mínimo")}</th><th>WCoin / reset</th><th>{t("WCoin por dia", "WCoin per day", "WCoin por día")}</th></tr></thead>
+            <tbody>{vipPlans(language).map(plan => <tr key={plan.name}><th scope="row">{plan.name}</th><td>{plan.reset}</td><td>{plan.coins}</td><td>{plan.cap}</td></tr>)}</tbody>
+          </table>
+          <p>{resetAllowanceNote(language)}</p>
+        </section>
+        <section className="panel" aria-labelledby="reset-title">
+          <h2 id="reset-title">{t("Recompensas por reset", "Reset rewards", "Recompensas por reset")}</h2>
+          <table className="ranking-table">
+            <thead><tr><th>Reset</th><th>{t("Pontos ganhos", "Points earned", "Puntos ganados")}</th></tr></thead>
+            <tbody>{rewards.map(([range, points]) => <tr key={range}><th scope="row">{range}</th><td>{points}</td></tr>)}</tbody>
+          </table>
+          <p>{t("Custo: número do reset × 1.000.000 Zen.", "Cost: reset number × 1,000,000 Zen.", "Costo: número de reset × 1.000.000 Zen.")}</p>
+        </section>
       </div>
+      <section className="panel" aria-labelledby="commands-title">
+        <h2 id="commands-title">{t("Comandos no chat", "Chat commands", "Comandos del chat")}</h2>
+        <p>{t("Nos comandos de atributos, troque 100 pela quantidade de pontos que deseja distribuir.", "Replace 100 with the number of stat points you want to spend.", "Cambia 100 por la cantidad de puntos que quieres distribuir.")}</p>
+        <dl className="command-list">{commands.map(([command, description]) => <div key={command}><dt><code>{command}</code></dt><dd>{description}</dd></div>)}</dl>
+      </section>
     </div>
-  )
+  );
 }
