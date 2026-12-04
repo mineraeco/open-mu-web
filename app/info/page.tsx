@@ -31,7 +31,7 @@ export default async function Info() {
             <thead><tr><th>{t("Plano", "Plan", "Plan")}</th><th>{t("Nível mínimo", "Minimum level", "Nivel mínimo")}</th><th>WCoin / reset</th><th>{t("WCoin por dia", "WCoin per day", "WCoin por día")}</th></tr></thead>
             <tbody>{vipPlans(language).map(plan => <tr key={plan.name}><th scope="row">{plan.name}</th><td>{plan.reset}</td><td>{plan.coins}</td><td>{plan.cap}</td></tr>)}</tbody>
           </table>
-          <p>{resetAllowanceNote(language)}</p>
+          <p className="reset-allowance-note">{resetAllowanceNote(language)}</p>
         </section>
         <section className="panel" aria-labelledby="reset-title">
           <h2 id="reset-title">{t("Recompensas por reset", "Reset rewards", "Recompensas por reset")}</h2>

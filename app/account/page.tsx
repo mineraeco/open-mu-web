@@ -40,7 +40,7 @@ export default async function AccountPage() {
             <div><dt>Plano VIP</dt><dd>{plans[overview.account.vip]?.name ?? t("Indisponível", "Unavailable", "No disponible")}</dd>
               {overview.account.vip === 0 && <dd className="balance-action"><Link className="gold-button" href="/vip">{t("Tornar-se VIP", "Become VIP", "Hazte VIP")}</Link></dd>}
             </div>
-            {plans[overview.account.vip] && <div><dt>WCoin / reset</dt><dd>{plans[overview.account.vip].coins} · {t("Máximo diário", "Daily cap", "Máximo diario")} {plans[overview.account.vip].cap}</dd><dd>{resetAllowanceNote(language)}</dd></div>}
+            {plans[overview.account.vip] && <div><dt>WCoin / reset</dt><dd>{plans[overview.account.vip].coins} · {t("Máximo diário", "Daily cap", "Máximo diario")} {plans[overview.account.vip].cap}</dd><dd className="reset-allowance-note">{resetAllowanceNote(language)}</dd></div>}
             <div><dt>WCoin C</dt><dd>{formatNumber.format(overview.account.wcoinC)}</dd></div>
           </dl>
           <section className="panel" aria-labelledby="characters-title">

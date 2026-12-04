@@ -206,3 +206,16 @@ h1 { font: 700 clamp(2.1rem, 6vw, 4.75rem)/1.05 Georgia, serif; color: #f6d38f; 
 @keyframes play-shine { 0%, 56% { transform: translateX(-120%); } 82%, 100% { transform: translateX(120%); } }
 @media (prefers-reduced-motion: reduce) { .gold-button.hero-play::after { animation: none; } }
 @media (max-width: 740px) { .guide-layout { grid-template-columns: 1fr; } .guide-contents { position: static; } }
+
+
+p.reset-allowance-note, .balance-grid dd.reset-allowance-note {
+  margin-block: .75rem;
+  padding: .65rem .85rem;
+  border-inline-start: 3px solid #e78d76;
+  border-radius: .2rem;
+  background: #392627;
+  color: #ffdacd;
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.5;
+}

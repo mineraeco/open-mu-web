@@ -17,10 +17,10 @@ export default async function VipPage() {
       </section>
       <section className="panel table-scroll">
         <table className="ranking-table">
-          <thead><tr><th>{t("Plano", "Plan", "Plan")}</th><th>{t("Bônus de XP", "XP bonus", "Bono de EXP")}</th><th>{t("Nível do reset", "Reset level", "Nivel de reset")}</th><th> /resetmaster </th><th> /resetstats </th><th>WCoin / reset</th><th>{t("WCoin por dia", "WCoin per day", "WCoin por día")}</th></tr></thead>
-          <tbody>{vipPlans(language).map(plan => <tr key={plan.name}><th scope="row">{plan.name}</th><td>{plan.xp}</td><td>{plan.reset}</td><td>{plan.master ? t("Sim","Yes","Sí") : "—"}</td><td>{plan.stats ? t("Sim","Yes","Sí") : "—"}</td><td>{plan.coins}</td><td>{plan.cap}</td></tr>)}</tbody>
+          <thead><tr><th>{t("Plano", "Plan", "Plan")}</th><th>{t("Bônus de XP", "XP bonus", "Bono de EXP")}</th><th>{t("Nível do reset", "Reset level", "Nivel de reset")}</th><th>{t("Recompensas diárias por tempo online", "Daily playtime rewards", "Recompensas diarias por tiempo en línea")}</th><th> /resetmaster </th><th> /resetstats </th><th>WCoin / reset</th><th>{t("WCoin por dia", "WCoin per day", "WCoin por día")}</th></tr></thead>
+          <tbody>{vipPlans(language).map(plan => <tr key={plan.name}><th scope="row">{plan.name}</th><td>{plan.xp}</td><td>{plan.reset}</td><td>{plan.dailyRewards}×</td><td>{plan.master ? t("Sim","Yes","Sí") : "—"}</td><td>{plan.stats ? t("Sim","Yes","Sí") : "—"}</td><td>{plan.coins}</td><td>{plan.cap}</td></tr>)}</tbody>
         </table>
-          <p>{resetAllowanceNote(language)}</p>
+        <p className="reset-allowance-note">{resetAllowanceNote(language)}</p>
         <p>{t("Para contratar um passe, entre no jogo e abra os planos VIP pelo retrato do personagem.", "To buy a pass, sign in to the game and open VIP plans from your character portrait.", "Para contratar un pase, entra al juego y abre los planes VIP desde el retrato del personaje.")}</p>
         <div className="actions"><a className="gold-button" href="/game">{t("Abrir o jogo", "Open the game", "Abrir el juego")}</a></div>
         <p>{t("O VIP Bronze de boas-vindas conta a partir do cadastro. Os passes pagos duram 30 dias. Veja o plano ativo em Minha conta.", "The welcome VIP starts at registration. Paid passes last 30 days. See your active plan in My account.", "El VIP de bienvenida empieza al registrarte. Los pases pagados duran 30 días. Consulta tu plan activo en Mi cuenta.")}</p>
