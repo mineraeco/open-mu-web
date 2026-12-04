@@ -19,8 +19,15 @@ export function LanguagePicker({ language }: { language: Language }) {
     <select className="portal-select" value={language} aria-label={copy(language, "Idioma", "Language", "Idioma")}
       onChange={event => {
         const value = readLanguage(event.target.value);
+        if (!value) return;
         document.cookie = `mekka-language=${value}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
-        location.reload();
+        const url = new URL(location.href);
+        if (url.searchParams.has("lang")) {
+          url.searchParams.set("lang", value);
+          location.assign(url);
+        } else {
+          location.reload();
+        }
       }}>
       <option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option>
     </select>

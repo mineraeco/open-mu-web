@@ -1,11 +1,20 @@
+import { pageMetadata, privatePageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { copy } from "@/lib/language";
+import { copy, localizedPath } from "@/lib/language";
 import { getLanguage } from "@/lib/serverLanguage";
 import { guideArticles } from "../articles";
 import { fieldNotes } from "../fieldNotes";
 
-export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
+type GuideProps = { params: Promise<{ slug: string }> };
+
+export async function generateMetadata({ params }: GuideProps) {
+  const [language, { slug }] = await Promise.all([getLanguage(), params]);
+  const guide = guideArticles(language).find(article => article.slug === slug);
+  return guide ? pageMetadata(`/guides/${slug}`, language, guide.title, guide.summary) : privatePageMetadata;
+}
+
+export default async function GuidePage({ params }: GuideProps) {
   const [language, { slug }] = await Promise.all([getLanguage(), params]);
   const t = (pt: string, en: string, es: string) => copy(language, pt, en, es);
   const guides = guideArticles(language);
@@ -16,7 +25,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   return (
     <article className="guide-article portal-stack">
       <header className="panel guide-intro">
-        <Link href="/guides">{t("← Todos os guias", "← All guides", "← Todas las guías")}</Link>
+        <Link href={localizedPath("/guides", language)}>{t("← Todos os guias", "← All guides", "← Todas las guías")}</Link>
         <h1>{guide.title}</h1><p>{guide.summary}</p>
       </header>
       <div className="guide-layout">
@@ -35,7 +44,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </section>
           <section className="panel guide-related">
             <h2>{t("Continue lendo", "Keep reading", "Sigue leyendo")}</h2>
-            <ul>{guides.filter(article => article.slug !== slug).map(article => <li key={article.slug}><Link href={`/guides/${article.slug}`}>{article.title}</Link></li>)}</ul>
+            <ul>{guides.filter(article => article.slug !== slug).map(article => <li key={article.slug}><Link href={localizedPath(`/guides/${article.slug}`, language)}>{article.title}</Link></li>)}</ul>
           </section>
         </div>
       </div>

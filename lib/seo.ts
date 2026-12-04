@@ -1,0 +1,71 @@
+import type { Metadata } from "next";
+import { languages, localizedPath, type Language } from "./language";
+import { getLanguage } from "./serverLanguage";
+
+export const siteUrl = "https://mekkamu.online";
+export const brandImage = "/img/mekka-mu-online-classica.png";
+const siteName = "Mekka MU Online";
+const hreflang = { pt: "pt-BR", en: "en", es: "es" };
+
+export function languageAlternates(path: string) {
+  return {
+    ...Object.fromEntries(languages.map(language => [
+      hreflang[language], siteUrl + localizedPath(path, language),
+    ])),
+    "x-default": siteUrl + localizedPath(path, "en"),
+  };
+}
+
+export function pageMetadata(path: string, language: Language, title: string, description: string): Metadata {
+  const url = siteUrl + localizedPath(path, language);
+  const socialTitle = `${title} | ${siteName}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: url, languages: languageAlternates(path) },
+    openGraph: { type: "website", url, siteName, title: socialTitle, description, images: [{ url: brandImage, alt: siteName }] },
+    twitter: { card: "summary_large_image", title: socialTitle, description, images: [brandImage] },
+  };
+}
+
+const pages = {
+  "/": [
+    ["Jogue MU Online no navegador", "Play MU Online in your browser", "Juega MU Online en tu navegador"],
+    [
+      "Jogue Mekka MU Online Season 6 Episódio 3 no navegador, sem baixar nem instalar. Novas contas ganham sete dias de VIP Bronze.",
+      "Play Mekka MU Online Season 6 Episode 3 in your browser, with no download or installation. New accounts get seven days of Bronze VIP.",
+      "Juega Mekka MU Online Season 6 Episodio 3 en tu navegador, sin descargas ni instalación. Las cuentas nuevas reciben siete días de VIP Bronce.",
+    ],
+  ],
+  "/info": [
+    ["Informações do servidor", "Server information", "Información del servidor"],
+    ["Consulte as regras, os comandos e os requisitos de reset do Mekka MU.", "Find Mekka MU server rules, commands and reset requirements.", "Consulta las reglas, los comandos y los requisitos de reset de Mekka MU."],
+  ],
+  "/events": [
+    ["Eventos e horários", "Event schedule", "Eventos y horarios"],
+    ["Veja os horários, as contagens regressivas e o estado dos eventos do Mekka MU.", "Check Mekka MU event times, countdowns and live status.", "Consulta los horarios, las cuentas atrás y el estado de los eventos de Mekka MU."],
+  ],
+  "/ranking": [
+    ["Ranking de personagens", "Character rankings", "Ranking de personajes"],
+    ["Veja a classificação por resets, nível e Master Level. Busque personagens pelo nome ou pela classe.", "See rankings by resets, level and Master Level. Find characters by name or class.", "Consulta la clasificación por resets, nivel y Master Level. Busca personajes por nombre o clase."],
+  ],
+  "/vip": [
+    ["Planos VIP", "VIP plans", "Planes VIP"],
+    ["Compare os planos VIP do Mekka MU e conheça os sete dias de Bronze grátis para novas contas.", "Compare Mekka MU VIP plans and learn about seven free days of Bronze for new accounts.", "Compara los planes VIP de Mekka MU y conoce los siete días de Bronce gratis para cuentas nuevas."],
+  ],
+  "/guides": [
+    ["Guias de MU Online", "MU Online guides", "Guías de MU Online"],
+    ["Aprenda a evoluir seu personagem, distribuir pontos, fazer missões de classe e criar asas no Mekka MU.", "Learn how to level up, allocate stats, complete class quests and craft wings in Mekka MU.", "Aprende a subir de nivel, repartir atributos, hacer misiones de clase y crear alas en Mekka MU."],
+  ],
+} as const;
+
+export const publicSeoPaths = Object.keys(pages);
+
+export async function publicPageMetadata(path: keyof typeof pages) {
+  const language = await getLanguage();
+  const [titles, descriptions] = pages[path];
+  const index = languages.indexOf(language);
+  return pageMetadata(path, language, titles[index], descriptions[index]);
+}
+
+export const privatePageMetadata: Metadata = { robots: { index: false, follow: true } };

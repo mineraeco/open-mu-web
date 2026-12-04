@@ -1,7 +1,13 @@
+import { publicPageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { GameLink } from "@/app/_components/gameLink";
 import { copy } from "@/lib/language";
 import { getLanguage } from "@/lib/serverLanguage";
 import { resetAllowanceNote, vipPlans } from "@/lib/vipPlans";
+
+export function generateMetadata() {
+  return publicPageMetadata("/info");
+}
 
 export default async function Info() {
   const language = await getLanguage();
@@ -22,7 +28,7 @@ export default async function Info() {
     <div className="portal-stack">
       <section className="panel page-intro">
         <div><h1>{t("Informações do servidor", "Server information", "Información del servidor")}</h1><p>Season 6</p></div>
-        <div className="actions"><a className="gold-button" href="/game">{t("Jogar", "Play", "Jugar")}</a><Link href="/vip">{t("Planos VIP", "VIP plans", "Planes VIP")}</Link></div>
+        <div className="actions"><GameLink>{t("Jogar", "Play", "Jugar")}</GameLink><Link href="/vip">{t("Planos VIP", "VIP plans", "Planes VIP")}</Link></div>
       </section>
       <div className="info-grid">
         <section className="panel" aria-labelledby="vip-title">

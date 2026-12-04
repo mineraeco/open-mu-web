@@ -1,8 +1,13 @@
+import { publicPageMetadata } from "@/lib/seo";
 import { copy, locale } from "@/lib/language";
 import { getLanguage } from "@/lib/serverLanguage";
 import { liveWorldActivities, worldEvents } from "@/lib/serverFacts";
 import { EventClock, EventCountdown } from "./eventCountdown";
 import { RefreshServerData } from "../_components/refreshServerData";
+
+export function generateMetadata() {
+  return publicPageMetadata("/events");
+}
 
 export default async function EventsPage() {
   const [language, events, live] = await Promise.all([

@@ -1,7 +1,13 @@
+import { publicPageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { GameLink } from "@/app/_components/gameLink";
 import { copy } from "@/lib/language";
 import { getLanguage } from "@/lib/serverLanguage";
 import { resetAllowanceNote, vipPlans } from "@/lib/vipPlans";
+
+export function generateMetadata() {
+  return publicPageMetadata("/vip");
+}
 
 export default async function VipPage() {
   const language = await getLanguage();
@@ -22,7 +28,7 @@ export default async function VipPage() {
         </table>
         <p className="reset-allowance-note">{resetAllowanceNote(language)}</p>
         <p>{t("Para contratar um passe, entre no jogo e abra os planos VIP pelo retrato do personagem.", "To buy a pass, sign in to the game and open VIP plans from your character portrait.", "Para contratar un pase, entra al juego y abre los planes VIP desde el retrato del personaje.")}</p>
-        <div className="actions"><a className="gold-button" href="/game">{t("Abrir o jogo", "Open the game", "Abrir el juego")}</a></div>
+        <div className="actions"><GameLink>{t("Abrir o jogo", "Open the game", "Abrir el juego")}</GameLink></div>
         <p>{t("O VIP Bronze de boas-vindas conta a partir do cadastro. Os passes pagos duram 30 dias. Veja o plano ativo em Minha conta.", "The welcome VIP starts at registration. Paid passes last 30 days. See your active plan in My account.", "El VIP de bienvenida empieza al registrarte. Los pases pagados duran 30 días. Consulta tu plan activo en Mi cuenta.")}</p>
       </section>
     </div>

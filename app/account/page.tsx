@@ -1,4 +1,6 @@
+import { privatePageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { GameLink } from "@/app/_components/gameLink";
 import Image from "next/image";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
@@ -11,7 +13,7 @@ import { getImage } from "@/app/_utils/characterAvatarReturn";
 import defaultAvatar from "@/public/img/avatars/avatar.jpg";
 import SignOutButton from "./signOutButton";
 
-export const metadata = { title: "Minha conta" };
+export const metadata = privatePageMetadata;
 
 
 export default async function AccountPage() {
@@ -31,7 +33,7 @@ export default async function AccountPage() {
           <h1>{t("Minha conta", "My account", "Mi cuenta")}</h1>
           <p>{t("Conectado como", "Signed in as", "Conectado como")} <strong>{session.user.username}</strong></p>
         </div>
-        <div className="actions"><a href="/game" className="gold-button">{t("Jogar", "Play", "Jugar")}</a><SignOutButton /></div>
+        <div className="actions"><GameLink>{t("Jogar", "Play", "Jugar")}</GameLink><SignOutButton /></div>
       </section>
 
       {overview ? (

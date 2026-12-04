@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { GameLink } from "@/app/_components/gameLink";
 import { usePortalLanguage } from "@/app/_components/portalLanguage";
 import { useState, type FormEvent } from "react";
 
@@ -49,7 +50,7 @@ export default function Register() {
       {created ? (
         <>
           <p role="status">{t("Conta criada com sete dias de VIP Bronze.", "Account created with seven days of Bronze VIP.", "Cuenta creada con siete días de VIP Bronce.")}</p>
-          <div className="actions"><Link href="/login">{t("Entrar no portal", "Sign in to the portal", "Iniciar sesión en el portal")}</Link><a className="gold-button" href="/game">{t("Jogar", "Play", "Jugar")}</a></div>
+          <div className="actions"><Link href="/login">{t("Entrar no portal", "Sign in to the portal", "Iniciar sesión en el portal")}</Link><GameLink>{t("Jogar", "Play", "Jugar")}</GameLink></div>
         </>
       ) : (
         <>

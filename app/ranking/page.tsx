@@ -1,7 +1,12 @@
+import { publicPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { characterFamilies, playerRanking } from "@/lib/ranking";
 import { getLanguage } from "@/lib/serverLanguage";
-import { copy } from "@/lib/language";
+import { copy, localizedPath } from "@/lib/language";
+
+export function generateMetadata() {
+  return publicPageMetadata("/ranking");
+}
 
 export default async function Ranking({ searchParams }: { searchParams: Promise<{ q?: string; class?: string | string[] }> }) {
   const [query, language] = await Promise.all([searchParams, getLanguage()]);
@@ -11,10 +16,10 @@ export default async function Ranking({ searchParams }: { searchParams: Promise<
   const families = selected.length === characterFamilies.length ? [] : selected;
   const players = await playerRanking(name, families).catch(() => null);
   function filterUrl(classes: number[]) {
-    const params = new URLSearchParams();
+    const params = new URLSearchParams({ lang: language });
     if (name) params.set("q", name);
     classes.sort((a, b) => a - b).forEach(index => params.append("class", String(index)));
-    return params.size ? `/ranking?${params}` : "/ranking";
+    return `/ranking?${params}`;
   }
 
 
@@ -23,10 +28,11 @@ export default async function Ranking({ searchParams }: { searchParams: Promise<
       <h1>{t("Ranking de personagens", "Character rankings", "Clasificación de personajes")}</h1>
       <p>{t("Classificação por resets, nível e nível Master. Até 50 resultados.", "Ranked by resets, level and Master level. Up to 50 results.", "Clasificación por resets, nivel y nivel Master. Hasta 50 resultados.")}</p>
       <form action="/ranking" className="ranking-filters">
+        <input type="hidden" name="lang" value={language} />
         <label>{t("Nome do personagem", "Character name", "Nombre del personaje")}<input type="search" name="q" defaultValue={name} maxLength={32} /></label>
         {families.map(index => <input key={index} type="hidden" name="class" value={index} />)}
         <button className="gold-button">{t("Buscar", "Search", "Buscar")}</button>
-        {(name || families.length > 0) && <Link href="/ranking">{t("Limpar filtros", "Clear filters", "Limpiar filtros")}</Link>}
+        {(name || families.length > 0) && <Link href={localizedPath("/ranking", language)}>{t("Limpar filtros", "Clear filters", "Limpiar filtros")}</Link>}
       </form>
       <nav className="class-filters" aria-label={t("Filtrar por classe", "Filter by class", "Filtrar por clase")}>
         <Link href={filterUrl([])} scroll={false} aria-current={families.length === 0}>{t("Todas", "All", "Todas")}</Link>
