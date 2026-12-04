@@ -42,6 +42,12 @@ export default async function Info() {
           <p>{t("Custo: número do reset × 1.000.000 Zen.", "Cost: reset number × 1,000,000 Zen.", "Costo: número de reset × 1.000.000 Zen.")}</p>
         </section>
       </div>
+      <section className="panel" aria-labelledby="weekly-title">
+        <h2 id="weekly-title">{t("Recompensa semanal", "Weekly reward", "Recompensa semanal")}</h2>
+        <p>{t("Acumule 24 horas online na mesma semana para resgatar 200 WCoin por conta. A semana começa na segunda-feira, à meia-noite de Brasília.",
+          "Spend 24 hours online in the same week to claim 200 WCoin per account. The week starts on Monday at midnight, Brasília time.",
+          "Acumula 24 horas en línea en la misma semana para recibir 200 WCoin por cuenta. La semana comienza el lunes a medianoche, hora de Brasilia.")}</p>
+      </section>
       <section className="panel" aria-labelledby="commands-title">
         <h2 id="commands-title">{t("Comandos no chat", "Chat commands", "Comandos del chat")}</h2>
         <p>{t("Nos comandos de atributos, troque 100 pela quantidade de pontos que deseja distribuir.", "Replace 100 with the number of stat points you want to spend.", "Cambia 100 por la cantidad de puntos que quieres distribuir.")}</p>
