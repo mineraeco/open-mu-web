@@ -7,6 +7,7 @@ import { getLanguage } from "@/lib/serverLanguage";
 import { experienceRate } from "@/lib/serverFacts";
 import { DesktopPlatforms } from "./_components/desktopPlatforms";
 import { RefreshServerData } from "./_components/refreshServerData";
+import { WHATSAPP_GROUP_URL } from "./_components/releaseNotes";
 
 export function generateMetadata() {
   return publicPageMetadata("/");
@@ -34,6 +35,9 @@ export default async function Home() {
           <div className="actions">
             <GameLink className="gold-button hero-play"><span className="hero-play-icon" aria-hidden="true">▶</span>{t("Jogar agora", "Play now", "Jugar ahora")}</GameLink>
             <Link href="/login">{t("Entrar", "Sign in", "Iniciar sesión")}</Link>
+            <a className="whatsapp-button" href={WHATSAPP_GROUP_URL} target="_blank" rel="noopener noreferrer">
+              {t("Grupo do WhatsApp", "WhatsApp group", "Grupo de WhatsApp")}
+            </a>
           </div>
         </div>
         <Image className="hero-brand" src="/img/mekka-mu-online-classica.png" alt="Mekka MU Online" width={1536} height={1024} priority />

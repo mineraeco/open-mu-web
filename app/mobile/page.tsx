@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { copy } from "@/lib/language";
 import { getLanguage } from "@/lib/serverLanguage";
+import { WHATSAPP_GROUP_URL } from "../_components/releaseNotes";
 
 export default async function MobilePage() {
   const language = await getLanguage();
@@ -14,6 +15,9 @@ export default async function MobilePage() {
       <div className="actions">
         <Link className="gold-button" href="/">{t("Voltar ao portal", "Back to the portal", "Volver al portal")}</Link>
         <Link href="/events">{t("Ver eventos", "See events", "Ver eventos")}</Link>
+        <a className="whatsapp-button" href={WHATSAPP_GROUP_URL} target="_blank" rel="noopener noreferrer">
+          {t("Grupo do WhatsApp", "WhatsApp group", "Grupo de WhatsApp")}
+        </a>
       </div>
     </section>
   );

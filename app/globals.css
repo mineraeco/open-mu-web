@@ -313,3 +313,7 @@ p.reset-allowance-note, .balance-grid dd.reset-allowance-note {
   .portal-navigation .server-clock { justify-items: start; padding-inline: .5rem; }
   .portal-navigation .portal-select { grid-column: 2; margin-top: .4rem; }
 }
+
+.whatsapp-button { display: inline-flex; align-items: center; min-height: 2.6rem; padding: .45rem 1rem; border: 1px solid #1f8f4d; border-radius: .4rem; background: #25a35a; color: #fff; font-weight: 700; text-decoration: none; }
+.whatsapp-button:hover { background: #1f8f4d; }
+.whatsapp-button:focus-visible { outline: 2px solid #ffda88; outline-offset: 2px; }
