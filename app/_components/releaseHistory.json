@@ -1,5 +1,255 @@
 [
   {
+    "version": "alpha-1.3.2",
+    "notes": {
+      "pt": [
+        "Castle Siege: o guarda de Valley of Loren abre a janela de inscrição da guild e do Sign of Lord, com o dono do castelo, o período e a data da batalha.",
+        "O NPC Senior tem janela nova para o dono do castelo: impostos, saque do tesouro, entrada da Land of Trials (guild e aliança, ou todos) e compra, reparo e melhoria de portões e estátuas.",
+        "O guarda da Land of Trials mostra se a entrada está aberta e a taxa. A entrada só abre quando uma guild é dona do castelo.",
+        "O Sign of Lord agora cai de todos os monstros normais a partir do nível 30 (0,5%), sem contar os bosses.",
+        "Doppelganger: janela nova do Lugard, relógio com fase, monstros que chegaram ao círculo (3 encerram o evento) e o monstro da frente. O personagem não fica mais pequeno ao sair.",
+        "Prêmios dos baús do Doppelganger: 2% Talisman of Chaos Assembly, 5% Talisman of Luck, 13% pacote de 30 joias, 20% pacote de 20, 25% pacote de 10 e 35% uma joia aleatória.",
+        "Kundun e as ilusões de Kalima 1 a 7 ficaram duas vezes mais fortes.",
+        "Nomes corrigidos: Spheres, Seed Spheres (agora Mono a Penta, com o bônus no detalhe do item), Sign e Mirror of Dimensions, Suspicious Scrap of Paper, os Orbs de invocação da elf e os cristais e pergaminhos das últimas habilidades.",
+        "Sign of Dimensions e Suspicious Scrap of Paper mostram a quantidade (1/5 a 5/5) no inventário.",
+        "MU Helper: não trava mais numa habilidade ou coleta que não sai, e o cartão do helper não muda de largura.",
+        "Botão do grupo do MekkaMU no WhatsApp ao lado da versão e no site."
+      ],
+      "en": [
+        "Castle Siege: the Valley of Loren guard opens the guild and Sign of Lord registration window, with the castle owner, the period and the battle date.",
+        "The Senior NPC has a new window for the castle owner: taxes, treasury withdrawal, Land of Trials entry (guild and alliance, or everyone) and buying, repairing and upgrading gates and statues.",
+        "The Land of Trials guard shows whether the entry is open and the fee. The entry only opens when a guild owns the castle.",
+        "The Sign of Lord now drops from every normal monster of level 30 or more (0.5%), bosses excluded.",
+        "Doppelganger: new Lugard window, a clock with the phase, the monsters that reached the circle (3 end the event) and the leading monster. The character no longer stays small after leaving.",
+        "Doppelganger chest prizes: 2% Talisman of Chaos Assembly, 5% Talisman of Luck, 13% a bundle of 30 jewels, 20% a bundle of 20, 25% a bundle of 10 and 35% one random jewel.",
+        "Kundun and his illusions of Kalima 1 to 7 are twice as strong.",
+        "Fixed names: Spheres, Seed Spheres (now Mono to Penta, with the bonus in the item details), Sign and Mirror of Dimensions, Suspicious Scrap of Paper, the elf's summoning Orbs and the crystals and scrolls of the last skills.",
+        "Sign of Dimensions and Suspicious Scrap of Paper show their count (1/5 to 5/5) in the inventory.",
+        "MU Helper: no longer gets stuck on a skill or pickup that never goes out, and the helper card keeps its width.",
+        "A button for the MekkaMU WhatsApp group next to the version and on the website."
+      ],
+      "es": [
+        "Castle Siege: el guardia de Valley of Loren abre la ventana de inscripción de la guild y del Sign of Lord, con el dueño del castillo, el período y la fecha de la batalla.",
+        "El NPC Senior tiene una ventana nueva para el dueño del castillo: impuestos, retiro del tesoro, entrada a Land of Trials (guild y alianza, o todos) y compra, reparación y mejora de puertas y estatuas.",
+        "El guardia de Land of Trials muestra si la entrada está abierta y la tarifa. La entrada solo se abre cuando una guild es dueña del castillo.",
+        "El Sign of Lord ahora cae de todos los monstruos normales desde el nivel 30 (0,5%), sin contar a los jefes.",
+        "Doppelganger: ventana nueva de Lugard, reloj con la fase, los monstruos que llegaron al círculo (3 terminan el evento) y el monstruo de adelante. El personaje ya no queda pequeño al salir.",
+        "Premios de los cofres del Doppelganger: 2% Talisman of Chaos Assembly, 5% Talisman of Luck, 13% paquete de 30 joyas, 20% paquete de 20, 25% paquete de 10 y 35% una joya al azar.",
+        "Kundun y sus ilusiones de Kalima 1 a 7 son el doble de fuertes.",
+        "Nombres corregidos: Spheres, Seed Spheres (ahora Mono a Penta, con el bono en el detalle del objeto), Sign y Mirror of Dimensions, Suspicious Scrap of Paper, los Orbs de invocación de la elfa y los cristales y pergaminos de las últimas habilidades.",
+        "Sign of Dimensions y Suspicious Scrap of Paper muestran la cantidad (1/5 a 5/5) en el inventario.",
+        "MU Helper: ya no se traba en una habilidad o recogida que nunca sale, y la tarjeta del helper mantiene su ancho.",
+        "Botón del grupo de MekkaMU en WhatsApp junto a la versión y en el sitio."
+      ]
+    }
+  },
+  {
+    "version": "alpha-1.3.1",
+    "notes": {
+      "pt": [
+        "MU Helper: quando um monstro bate no personagem de longe e a caminhada até ele não avança, o helper ataca dali mesmo em vez de ficar parado.",
+        "Fire Scream do Dark Lord: o master skill não deixa mais a habilidade com espera de 10 segundos.",
+        "Pets, mascotes, equipamentos e acessórios da loja WCoin não podem mais ser vendidos no Mercado. Joias, talismãs e os outros itens continuam liberados.",
+        "Os talismãs da loja WCoin agora ficam todos na mesma categoria.",
+        "A janela VIP foi dividida nas abas VIP, Recompensas e Benefícios VIP. Benefícios VIP traz os resets de atributos e de master e o tempo de upar offline que ainda resta hoje."
+      ],
+      "en": [
+        "MU Helper: when a monster hits the character from a distance and the walk toward it gets no closer, the helper attacks from where it stands instead of standing still.",
+        "Dark Lord's Fire Scream: the master skill no longer gives the skill a 10-second wait.",
+        "Pets, companions, equipment and accessories from the WCoin shop can no longer be sold on the Market. Jewels, talismans and other items are still allowed.",
+        "The WCoin shop talismans are now all in the same category.",
+        "The VIP window is split into the VIP, Rewards and VIP Benefits tabs. VIP Benefits holds the stat and master resets and the offline leveling time left today."
+      ],
+      "es": [
+        "MU Helper: cuando un monstruo golpea al personaje de lejos y la caminata hacia él no avanza, el helper ataca desde donde está en lugar de quedarse quieto.",
+        "Fire Scream del Dark Lord: la master skill ya no deja la habilidad con una espera de 10 segundos.",
+        "Las mascotas, compañeros, equipos y accesorios de la tienda WCoin ya no se pueden vender en el Mercado. Las joyas, los talismanes y los demás objetos siguen permitidos.",
+        "Los talismanes de la tienda WCoin ahora están todos en la misma categoría.",
+        "La ventana VIP se dividió en las pestañas VIP, Recompensas y Beneficios VIP. Beneficios VIP tiene los reinicios de atributos y de master y el tiempo de subir offline que queda hoy."
+      ]
+    }
+  },
+  {
+    "version": "alpha-1.3.0",
+    "notes": {
+      "pt": [
+        "Upar offline (/offlevel) agora tem limite diário por conta, somando todos os personagens: FREE 0h, Bronze 2h, Prata 5h e Gold 8h. O tempo recomeça à meia-noite de São Paulo e a tabela de VIP mostra as horas de cada plano.",
+        "Quem está upando offline conta como online no jogo e no site.",
+        "A hora do servidor agora é a de São Paulo (UTC-3). Os horários dos eventos seguem esse relógio.",
+        "O convite de party e os pedidos de guilda, guerra, aliança e amizade usam o card novo, com Aceitar (Enter) e Recusar (Esc). A pergunta do Guild Master para criar guilda também ganhou o visual novo.",
+        "O botão Inscrições da janela de guilda (G) mostra um ! quando há inscrições esperando o Guild Master.",
+        "O card do MU Helper mostra há quanto tempo ele está ligado, e o Dark Raven equipado voltou ao tamanho certo no inventário."
+      ],
+      "en": [
+        "Offline leveling (/offlevel) now has a daily limit per account, shared by all characters: FREE 0h, Bronze 2h, Silver 5h and Gold 8h. The time starts over at midnight in São Paulo, and the VIP table shows the hours of each plan.",
+        "Characters leveling offline count as online in the game and on the website.",
+        "Server time is now São Paulo time (UTC-3). Event times follow this clock.",
+        "Party invites and guild, war, alliance and friend requests use the new card, with Accept (Enter) and Decline (Esc). The Guild Master's question to found a guild also has the new look.",
+        "The Applications button in the guild window (G) shows a ! when applications are waiting for the Guild Master.",
+        "The MU Helper card shows how long it has been on, and the equipped Dark Raven is back to the right size in the inventory."
+      ],
+      "es": [
+        "Subir offline (/offlevel) ahora tiene un límite diario por cuenta, sumando todos los personajes: FREE 0h, Bronce 2h, Plata 5h y Gold 8h. El tiempo se reinicia a medianoche en São Paulo y la tabla de VIP muestra las horas de cada plan.",
+        "Quien sube offline cuenta como en línea en el juego y en el sitio.",
+        "La hora del servidor ahora es la de São Paulo (UTC-3). Los horarios de los eventos siguen ese reloj.",
+        "La invitación de grupo y las solicitudes de gremio, guerra, alianza y amistad usan la tarjeta nueva, con Aceptar (Enter) y Rechazar (Esc). La pregunta del Guild Master para fundar un gremio también tiene el aspecto nuevo.",
+        "El botón Inscripciones de la ventana del gremio (G) muestra un ! cuando hay inscripciones esperando al Guild Master.",
+        "La tarjeta del MU Helper muestra cuánto tiempo lleva encendido, y el Dark Raven equipado volvió al tamaño correcto en el inventario."
+      ]
+    }
+  },
+  {
+    "version": "alpha-1.2.9",
+    "notes": {
+      "pt": [
+        "A refinação da Gemstone em Jewel of Harmony na Elpis tem 80% de chance e custa 1.000.000 zen por Gemstone. A janela da Elpis mostra a chance e o custo antes de combinar.",
+        "O baú da Refinaria fica em 81,180, à direita do pilar da Elpis. A Lumen Barmaid passou a vender Gemstone e Jewel of Guardian.",
+        "Kalima 7 também dropa Jewel of Guardian, com 0,1% de chance, igual a Land of Trials."
+      ],
+      "en": [
+        "Refining a Gemstone into a Jewel of Harmony at Elpis has an 80% chance and costs 1,000,000 zen per Gemstone. Elpis' window shows the chance and the cost before you combine.",
+        "The Refinery chest stands at 81,180, right of Elpis' pillar. Lumen the Barmaid now sells Gemstones and Jewels of Guardian.",
+        "Kalima 7 also drops the Jewel of Guardian, at a 0.1% chance, like Land of Trials."
+      ],
+      "es": [
+        "Refinar una Gemstone en Jewel of Harmony con Elpis tiene 80% de probabilidad y cuesta 1.000.000 zen por Gemstone. La ventana de Elpis muestra la probabilidad y el costo antes de combinar.",
+        "El cofre de la Refinería está en 81,180, a la derecha del pilar de Elpis. Lumen la Tabernera ahora vende Gemstone y Jewel of Guardian.",
+        "Kalima 7 también suelta Jewel of Guardian, con 0,1% de probabilidad, igual que Land of Trials."
+      ]
+    }
+  },
+  {
+    "version": "alpha-1.2.8",
+    "notes": {
+      "pt": [
+        "As mensagens de abertura e fechamento dos eventos saem inteiras no idioma do jogo, por exemplo \"Castelo do Caos está aberto e fecha em 5 minuto(s).\" O nome do evento segue a opção de nomes em inglês.",
+        "A janela de entrada da Refinaria de Kanturu usa o visual novo, com Atualizar, Entrar (Enter) e Fechar (Esc). O baú ao lado da Elpis foi para a direita do pilar.",
+        "A Gemstone não some mais ao ser colocada na Elpis: ela aparece na bandeja e pode ser refinada em Jewel of Harmony."
+      ],
+      "en": [
+        "Event opening and closing messages are fully shown in the game's language, for example \"Chaos Castle entrance is open and closes in 5 minute(s).\" The event name follows the English event names option.",
+        "The Kanturu Refinery entrance window uses the new look, with Refresh, Enter (Enter) and Close (Esc). The chest next to Elpis moved to the right of the pillar.",
+        "A Gemstone no longer disappears when placed in Elpis: it shows in the tray and can be refined into a Jewel of Harmony."
+      ],
+      "es": [
+        "Los mensajes de apertura y cierre de los eventos salen completos en el idioma del juego, por ejemplo \"Castillo del Caos está abierto y cierra en 5 minuto(s).\" El nombre del evento sigue la opción de nombres en inglés.",
+        "La ventana de entrada de la Refinería de Kanturu usa el aspecto nuevo, con Actualizar, Entrar (Enter) y Cerrar (Esc). El cofre junto a Elpis pasó a la derecha del pilar.",
+        "La Gemstone ya no desaparece al colocarla en Elpis: aparece en la bandeja y se puede refinar en Jewel of Harmony."
+      ]
+    }
+  },
+  {
+    "version": "alpha-1.2.7",
+    "notes": {
+      "pt": [
+        "O bônus de XP da party agora soma à sua taxa: cada classe diferente a até 10 passos acrescenta 2 pontos (360× vira 364× com duas classes, 370× com cinco). Membros da mesma classe contam como uma só.",
+        "O tooltip do Soul Barrier mostra o valor que realmente vale, no máximo 70%, igual à janela C. A janela C não mostra mais a linha do Soul Barrier, que continua contando na redução total."
+      ],
+      "en": [
+        "The party experience bonus now adds to your rate: each different class within 10 steps adds 2 points (360× becomes 364× with two classes, 370× with five). Members of the same class count as one.",
+        "The Soul Barrier tooltip shows the value that really applies, at most 70%, the same as the character window. The character window no longer lists Soul Barrier on its own line; it still counts in the total reduction."
+      ],
+      "es": [
+        "El bono de experiencia del grupo ahora se suma a tu tasa: cada clase distinta a 10 pasos o menos añade 2 puntos (360× pasa a 364× con dos clases, 370× con cinco). Los miembros de la misma clase cuentan como una.",
+        "El tooltip de Soul Barrier muestra el valor que realmente se aplica, como máximo 70%, igual que la ventana C. La ventana C ya no muestra la línea de Soul Barrier, que sigue contando en la reducción total."
+      ]
+    }
+  },
+  {
+    "version": "alpha-1.2.6",
+    "notes": {
+      "pt": [
+        "Os buffs mostram quanto tempo falta, também para os membros da party, e somem quando acabam. A barra da party mostra os buffs de cada membro ao lado do mapa. O Soul Barrier dura o tempo certo para quem recebe e renova quando é lançado de novo.",
+        "A janela C mostra a redução de dano do Soul Barrier e a redução total. As magias mostram o dano atual e a Cura mostra quanto HP recupera. Os pontos digitados entram de uma vez.",
+        "A party ganha 2% de XP por classe diferente a até 10 passos, até 10% com cinco classes, e o card de XP mostra esse bônus. Ao chegar num membro com o \"ir\", o MU Helper liga sozinho, e o \"ir\" encontra Kanturu 3.",
+        "As mensagens de eventos aparecem no idioma do jogo. Os nomes de itens e de eventos ficam em inglês por padrão, com opções para traduzir. A Elpis refina Gemstones em Jewel of Harmony, e há um baú ao lado dela.",
+        "No plano VIP, o upgrade cobra só a diferença pelos dias que faltam do plano atual. O pedido de troca e os detalhes dos buffs ganharam o visual novo."
+      ],
+      "en": [
+        "Buffs show the time left, for party members too, and disappear when they end. The party bar shows each member's buffs next to the map. Soul Barrier lasts the right time for whoever receives it and renews when cast again.",
+        "The character window shows Soul Barrier's damage reduction and the total reduction. Spells show their current damage and Heal shows how much HP it restores. Typed stat points are added at once.",
+        "A party gets 2% experience for each different class within 10 steps, up to 10% with five classes, and the experience card shows the bonus. Going to a member starts the MU Helper on arrival, and it now finds Kanturu 3.",
+        "Event messages appear in the game language. Item and event names stay in English by default, with options to translate them. Elpis refines Gemstones into Jewels of Harmony, and a vault stands next to her.",
+        "A VIP upgrade costs only the difference for the days left of the current plan. The trade request and buff details have the new look."
+      ],
+      "es": [
+        "Los buffs muestran cuánto tiempo les queda, también a los miembros del grupo, y desaparecen al terminar. La barra del grupo muestra los buffs de cada miembro junto al mapa. Soul Barrier dura el tiempo correcto para quien lo recibe y se renueva al lanzarlo de nuevo.",
+        "La ventana del personaje muestra la reducción de daño de Soul Barrier y la reducción total. Las magias muestran su daño actual y Curar muestra cuánta HP recupera. Los puntos escritos se suman de una vez.",
+        "El grupo gana 2% de experiencia por cada clase distinta a 10 pasos o menos, hasta 10% con cinco clases, y la tarjeta de experiencia muestra el bono. Al llegar a un miembro con \"ir\", el MU Helper se activa solo, y ahora encuentra Kanturu 3.",
+        "Los mensajes de eventos aparecen en el idioma del juego. Los nombres de objetos y eventos quedan en inglés por defecto, con opciones para traducirlos. Elpis refina Gemstones en Jewel of Harmony, y hay un baúl junto a ella.",
+        "En el plan VIP, la mejora cobra solo la diferencia por los días que le quedan al plan actual. La solicitud de comercio y los detalles de los buffs tienen el nuevo aspecto."
+      ]
+    }
+  },
+  {
+    "version": "alpha-1.2.5",
+    "notes": {
+      "pt": [
+        "O golpe final de outro membro do grupo aparece em cinza e não conta mais no seu DPS nem nos seus abates do MU Helper. Os seus golpes continuam com as cores de sempre.",
+        "O Corvo negro não fica mais gigante ao passar o mouse sobre ele na bolsa ou equipado."
+      ],
+      "en": [
+        "Another party member's killing hit shows in grey and no longer counts toward your MU Helper DPS or kills. Your own hits keep their usual colours.",
+        "The Dark Raven no longer looks huge when the cursor is over it in the bag or equipped."
+      ],
+      "es": [
+        "El golpe final de otro miembro del grupo aparece en gris y ya no cuenta en tu DPS ni en tus muertes del MU Helper. Tus golpes mantienen sus colores de siempre.",
+        "El Cuervo oscuro ya no se ve gigante al pasar el cursor sobre él en la bolsa o equipado."
+      ]
+    }
+  },
+  {
+    "version": "alpha-1.2.4",
+    "notes": {
+      "pt": [
+        "A lista do mercado mostra o nome do conjunto dos itens ancient, como no tooltip, por exemplo \"de Broy, Botas de adamantina\". A busca do mercado também encontra o item pelo nome do conjunto."
+      ],
+      "en": [
+        "The market list shows the set name of ancient items, as the tooltip does, for example \"Broy Adamantine Boots\". Market search also finds the item by its set name."
+      ],
+      "es": [
+        "La lista del mercado muestra el nombre del conjunto de los objetos ancient, como el tooltip, por ejemplo \"Broy Adamantine Boots\". La búsqueda del mercado también encuentra el objeto por el nombre del conjunto."
+      ]
+    }
+  },
+  {
+    "version": "alpha-1.2.3",
+    "notes": {
+      "pt": [
+        "A barra da party mostra o mapa de cada membro, e o golpe final de um membro aparece para todo o grupo. O chat ganhou a opção de mostrar o horário das mensagens.",
+        "Itens ancient mostram o nome e as opções do conjunto no chão, no inventário, no mercado e no chat, mesmo sem equipar. O Skeleton Transformation Ring descreve seus benefícios.",
+        "A coleta do MU Helper respeita o raio configurado. A Loja WCoin vende o Talisman of Chaos Assembly por 3.000 WCoin, e todos os cards têm a mesma altura. O portão de Kanturu Relics está alinhado."
+      ],
+      "en": [
+        "The party bar shows each member's map, and a member's finishing blow is shown to the whole party. Chat can now show message times.",
+        "Ancient items show their set name and options on the ground, in the inventory, market and chat, even when not equipped. The Skeleton Transformation Ring lists its benefits.",
+        "MU Helper pickup stays within the configured radius. The WCoin Shop sells Talisman of Chaos Assembly for 3,000 WCoin, and every card has the same height. The Kanturu Relics gate is aligned."
+      ],
+      "es": [
+        "La barra del grupo muestra el mapa de cada miembro, y el golpe final de un miembro se muestra a todo el grupo. El chat puede mostrar la hora de los mensajes.",
+        "Los objetos ancient muestran el nombre y las opciones del conjunto en el suelo, el inventario, el mercado y el chat, aunque no estén equipados. El Skeleton Transformation Ring muestra sus beneficios.",
+        "La recogida del MU Helper respeta el radio configurado. La Tienda WCoin vende Talisman of Chaos Assembly por 3.000 WCoin, y todas las tarjetas tienen la misma altura. La puerta de Kanturu Relics está alineada."
+      ]
+    }
+  },
+  {
+    "version": "alpha-1.2.2",
+    "notes": {
+      "pt": [
+        "O Magic Backpack libera 32 espaços imediatamente e pode ser comprado até quatro vezes por personagem. A loja mostra quantas expansões ainda restam.",
+        "O Vault Expansion Certificate expande o baú uma vez por conta. Mochilas antigas no depósito continuam disponíveis para resgate por um personagem com espaço livre."
+      ],
+      "en": [
+        "Magic Backpack immediately unlocks 32 inventory spaces and can be purchased up to four times per character. The shop shows how many expansions remain.",
+        "Vault Expansion Certificate expands the vault once per account. Backpacks already in storage remain available for a character with room to claim."
+      ],
+      "es": [
+        "Magic Backpack desbloquea 32 espacios de inventario al instante y se puede comprar hasta cuatro veces por personaje. La tienda muestra cuántas expansiones quedan.",
+        "Vault Expansion Certificate amplía el baúl una vez por cuenta. Las mochilas que ya están en el depósito siguen disponibles para que las reclame un personaje con espacio."
+      ]
+    }
+  },
+  {
     "version": "alpha-1.2.1",
     "notes": {
       "pt": [
