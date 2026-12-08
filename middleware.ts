@@ -2,7 +2,7 @@ import { readLanguage } from "@/lib/language";
 import { isMobileClient } from "@/lib/mobileClient";
 import { NextResponse, type NextRequest } from "next/server";
 
-const publicRoutes = new Set(["/", "/home", "/info", "/login", "/register", "/ranking", "/events", "/mobile", "/vip", "/guides", "/account", "/robots.txt", "/sitemap.xml", "/img/mekka-mu-online-classica.png"]);
+const publicRoutes = new Set(["/", "/home", "/info", "/login", "/register", "/ranking", "/ranking/guilds", "/events", "/mobile", "/vip", "/guides", "/account", "/robots.txt", "/sitemap.xml", "/img/mekka-mu-online-classica.png"]);
 const authRoutes = new Set(["callback/credentials", "csrf", "error", "providers", "session", "signin", "signout"]);
 
 export function middleware(request: NextRequest) {

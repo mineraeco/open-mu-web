@@ -317,3 +317,6 @@ p.reset-allowance-note, .balance-grid dd.reset-allowance-note {
 .whatsapp-button { display: inline-flex; align-items: center; min-height: 2.6rem; padding: .45rem 1rem; border: 1px solid #1f8f4d; border-radius: .4rem; background: #25a35a; color: #fff; font-weight: 700; text-decoration: none; }
 .whatsapp-button:hover { background: #1f8f4d; }
 .whatsapp-button:focus-visible { outline: 2px solid #ffda88; outline-offset: 2px; }
+.castle-owner { margin: 1rem 0; padding: .8rem 1rem; border: 1px solid #e1a85d; border-radius: .3rem; background: #2c1d17; }
+.castle-owner h2 { margin: 0 0 .3rem; font-size: 1rem; color: #ffe0a4; }
+.castle-owner p { margin: 0; }

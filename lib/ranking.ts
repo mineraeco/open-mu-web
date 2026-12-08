@@ -38,3 +38,13 @@ export function playerRanking(name: string, families: number[]) {
     ORDER BY overall LIMIT 50
   `);
 }
+
+export type RankedGuild = { name: string; cp: number; members: number; master: string | null; position: number };
+export type GuildLeaderboard = { ranking: RankedGuild[]; castleOwner: RankedGuild | null };
+
+// The game server's SQL function sums each member's CP, so the site and the in-game board agree.
+export async function guildRanking(): Promise<GuildLeaderboard> {
+  const [row] = await prisma.$queryRaw<{ board: string }[]>(Prisma.sql`SELECT mu_plugins.guild_leaderboard()::text AS board`);
+  const board = JSON.parse(row.board) as GuildLeaderboard;
+  return { ranking: board.ranking ?? [], castleOwner: board.castleOwner ?? null };
+}

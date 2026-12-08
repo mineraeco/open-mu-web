@@ -49,6 +49,10 @@ const pages = {
     ["Ranking de personagens", "Character rankings", "Ranking de personajes"],
     ["Veja a classificação por resets, nível e Master Level. Busque personagens pelo nome ou pela classe.", "See rankings by resets, level and Master Level. Find characters by name or class.", "Consulta la clasificación por resets, nivel y Master Level. Busca personajes por nombre o clase."],
   ],
+  "/ranking/guilds": [
+    ["Ranking de guilds", "Guild rankings", "Ranking de guilds"],
+    ["Veja as guilds do Mekka MU pela soma do CP dos membros e a guild dona do Castle Siege.", "See Mekka MU guilds ranked by their members' combined CP, and the guild that owns the Castle Siege.", "Consulta las guilds de Mekka MU por la suma del CP de sus miembros y la guild dueña del Castle Siege."],
+  ],
   "/vip": [
     ["Planos VIP", "VIP plans", "Planes VIP"],
     ["Compare os planos VIP do Mekka MU e conheça os sete dias de Bronze grátis para novas contas.", "Compare Mekka MU VIP plans and learn about seven free days of Bronze for new accounts.", "Compara los planes VIP de Mekka MU y conoce los siete días de Bronce gratis para cuentas nuevas."],
