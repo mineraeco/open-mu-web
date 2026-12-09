@@ -48,3 +48,15 @@ export async function guildRanking(): Promise<GuildLeaderboard> {
   const board = JSON.parse(row.board) as GuildLeaderboard;
   return { ranking: board.ranking ?? [], castleOwner: board.castleOwner ?? null };
 }
+
+export type KillBoard = "pk" | "boss";
+export type RankedKiller = { name: string; className: string | null; score: number; kills: number; position: number };
+
+// PK counts the kills which raised the PK level; bosses sum each kill's points. Both from the game server's SQL.
+export async function killRanking(board: KillBoard, weekly: boolean): Promise<RankedKiller[]> {
+  const query = board === "pk"
+    ? Prisma.sql`SELECT mu_plugins.pk_leaderboard(NULL, ${weekly})::text AS board`
+    : Prisma.sql`SELECT mu_plugins.boss_leaderboard(NULL, ${weekly})::text AS board`;
+  const [row] = await prisma.$queryRaw<{ board: string }[]>(query);
+  return (JSON.parse(row.board) as { ranking?: RankedKiller[] }).ranking ?? [];
+}

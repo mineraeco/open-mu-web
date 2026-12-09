@@ -1,8 +1,8 @@
 import { publicPageMetadata } from "@/lib/seo";
-import Link from "next/link";
 import { guildRanking } from "@/lib/ranking";
 import { getLanguage } from "@/lib/serverLanguage";
-import { copy, localizedPath } from "@/lib/language";
+import { RankingNav } from "../rankingNav";
+import { copy } from "@/lib/language";
 
 export function generateMetadata() {
   return publicPageMetadata("/ranking/guilds");
@@ -18,10 +18,7 @@ export default async function GuildRanking() {
   return (
     <section className="panel">
       <h1>{t("Ranking de guilds", "Guild rankings", "Ranking de guilds")}</h1>
-      <nav className="class-filters" aria-label="Ranking">
-        <Link href={localizedPath("/ranking", language)}>{t("Personagens", "Characters", "Personajes")}</Link>
-        <Link href={localizedPath("/ranking/guilds", language)} aria-current="true">Guilds</Link>
-      </nav>
+      <RankingNav language={language} current="/ranking/guilds" />
       <p>{t("O CP da guild é a soma do CP dos membros. Até 50 resultados.", "A guild's CP is the sum of its members' CP. Up to 50 results.", "El CP de la guild es la suma del CP de sus miembros. Hasta 50 resultados.")}</p>
       {board === null ? <p role="status">{t("Ranking temporariamente indisponível.", "Ranking temporarily unavailable.", "Clasificación temporalmente no disponible.")}</p> : <>
         <div className="castle-owner">

@@ -2,6 +2,7 @@ import { publicPageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { characterFamilies, playerRanking } from "@/lib/ranking";
 import { getLanguage } from "@/lib/serverLanguage";
+import { RankingNav } from "./rankingNav";
 import { copy, localizedPath } from "@/lib/language";
 
 export function generateMetadata() {
@@ -26,10 +27,7 @@ export default async function Ranking({ searchParams }: { searchParams: Promise<
   return (
     <section className="panel">
       <h1>{t("Ranking de personagens", "Character rankings", "Clasificación de personajes")}</h1>
-      <nav className="class-filters" aria-label="Ranking">
-        <Link href={localizedPath("/ranking", language)} aria-current="true">{t("Personagens", "Characters", "Personajes")}</Link>
-        <Link href={localizedPath("/ranking/guilds", language)}>Guilds</Link>
-      </nav>
+      <RankingNav language={language} current="/ranking" />
       <p>{t("Classificação por resets, nível e nível Master. Até 50 resultados.", "Ranked by resets, level and Master level. Up to 50 results.", "Clasificación por resets, nivel y nivel Master. Hasta 50 resultados.")}</p>
       <form action="/ranking" className="ranking-filters">
         <input type="hidden" name="lang" value={language} />

@@ -53,6 +53,14 @@ const pages = {
     ["Ranking de guilds", "Guild rankings", "Ranking de guilds"],
     ["Veja as guilds do Mekka MU pela soma do CP dos membros e a guild dona do Castle Siege.", "See Mekka MU guilds ranked by their members' combined CP, and the guild that owns the Castle Siege.", "Consulta las guilds de Mekka MU por la suma del CP de sus miembros y la guild dueña del Castle Siege."],
   ],
+  "/ranking/pk": [
+    ["Ranking de PK", "PK rankings", "Ranking de PK"],
+    ["Veja quem mais matou jogadores no Mekka MU, no geral e na semana.", "See who has killed the most players in Mekka MU, all time and this week.", "Consulta quién ha matado más jugadores en Mekka MU, en total y en la semana."],
+  ],
+  "/ranking/bosses": [
+    ["Ranking de bosses", "Boss rankings", "Ranking de jefes"],
+    ["Veja quem mais pontuou derrotando os bosses do Mekka MU, no geral e na semana.", "See who has scored the most by defeating Mekka MU bosses, all time and this week.", "Consulta quién ha sumado más puntos derrotando a los jefes de Mekka MU, en total y en la semana."],
+  ],
   "/vip": [
     ["Planos VIP", "VIP plans", "Planes VIP"],
     ["Compare os planos VIP do Mekka MU e conheça os sete dias de Bronze grátis para novas contas.", "Compare Mekka MU VIP plans and learn about seven free days of Bronze for new accounts.", "Compara los planes VIP de Mekka MU y conoce los siete días de Bronce gratis para cuentas nuevas."],
