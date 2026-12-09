@@ -3,6 +3,7 @@ import { copy, localizedPath, type Language } from "@/lib/language";
 
 const boards = [
   ["/ranking", "Personagens", "Characters", "Personajes"],
+  ["/ranking/cp", "CP", "CP", "CP"],
   ["/ranking/guilds", "Guilds", "Guilds", "Guilds"],
   ["/ranking/pk", "PK", "PK", "PK"],
   ["/ranking/bosses", "Bosses", "Bosses", "Jefes"],

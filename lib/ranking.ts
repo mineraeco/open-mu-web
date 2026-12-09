@@ -60,3 +60,13 @@ export async function killRanking(board: KillBoard, weekly: boolean): Promise<Ra
   const [row] = await prisma.$queryRaw<{ board: string }[]>(query);
   return (JSON.parse(row.board) as { ranking?: RankedKiller[] }).ranking ?? [];
 }
+
+export type RankedCombat = { name: string; classNumber: number; cp: number; position: number };
+
+// The CP board is the in-game one: the published scores, top 25, optionally filtered by class family.
+export async function combatRanking(families: number[]): Promise<RankedCombat[]> {
+  const bases = families.map(family => family * 4);
+  const [row] = await prisma.$queryRaw<{ board: string }[]>(
+    Prisma.sql`SELECT mu_plugins.combat_leaderboard(NULL, ${bases}::smallint[])::text AS board`);
+  return (JSON.parse(row.board) as { ranking?: RankedCombat[] }).ranking ?? [];
+}
