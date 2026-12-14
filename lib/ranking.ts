@@ -82,7 +82,8 @@ export async function coliseumRanking(weekly: boolean): Promise<RankedFighter[]>
 export type RankedClimber = { name: string; classNumber: number; score: number; position: number };
 
 // The Infinite Tower board of the game: the highest floor, then whoever got there first.
-export async function towerRanking(): Promise<RankedClimber[]> {
-  const [row] = await prisma.$queryRaw<{ board: string }[]>(Prisma.sql`SELECT mu_plugins.tower_leaderboard(NULL)::text AS board`);
+/** The solo or the party tower: each has its own floors (since 14 December 2026). */
+export async function towerRanking(party = false): Promise<RankedClimber[]> {
+  const [row] = await prisma.$queryRaw<{ board: string }[]>(Prisma.sql`SELECT mu_plugins.tower_leaderboard(NULL::uuid, ${party})::text AS board`);
   return (JSON.parse(row.board) as { ranking?: RankedClimber[] }).ranking ?? [];
 }
