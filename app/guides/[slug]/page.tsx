@@ -32,16 +32,16 @@ export default async function GuidePage({ params }: GuideProps) {
         <nav className="panel guide-contents" aria-labelledby="guide-contents-title">
           <h2 id="guide-contents-title">{t("Neste guia", "In this guide", "En esta guía")}</h2>
           <ol>{steps.map(step => <li key={step.id}><a href={`#${step.id}`}>{step.title}</a></li>)}</ol>
-          <a href="#guide-notes">{notes.heading}</a>
+          {notes && <a href="#guide-notes">{notes.heading}</a>}
         </nav>
         <div className="portal-stack">
           <ol className="panel guide-steps">
             {steps.map(step => <li className="guide-step" key={step.id} id={step.id}><div><h2>{step.title}</h2><p>{step.text}</p></div></li>)}
           </ol>
-          <section className="panel guide-notes" id="guide-notes">
+          {notes && <section className="panel guide-notes" id="guide-notes">
             <h2>{notes.heading}</h2>
             <ul>{notes.items.map(item => <li key={item}>{item}</li>)}</ul>
-          </section>
+          </section>}
           <section className="panel guide-related">
             <h2>{t("Continue lendo", "Keep reading", "Sigue leyendo")}</h2>
             <ul>{guides.filter(article => article.slug !== slug).map(article => <li key={article.slug}><Link href={localizedPath(`/guides/${article.slug}`, language)}>{article.title}</Link></li>)}</ul>

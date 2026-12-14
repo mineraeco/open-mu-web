@@ -1,6 +1,6 @@
 import { copy, type Language } from "@/lib/language";
 
-export function fieldNotes(language: Language, slug: string) {
+export function fieldNotes(language: Language, slug: string): { heading: string; items: string[] } | undefined {
   const t = (pt: string, en: string, es: string) => copy(language, pt, en, es);
   const notes: Record<string, { heading: string; items: string[] }> = {
     "primeiros-passos": {
