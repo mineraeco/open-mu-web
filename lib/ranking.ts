@@ -70,3 +70,19 @@ export async function combatRanking(families: number[]): Promise<RankedCombat[]>
     Prisma.sql`SELECT mu_plugins.combat_leaderboard(NULL, ${bases}::smallint[])::text AS board`);
   return (JSON.parse(row.board) as { ranking?: RankedCombat[] }).ranking ?? [];
 }
+
+export type RankedFighter = { name: string; classNumber: number; score: number; fights: number; losses: number; draws: number; position: number };
+
+// The Coliseum board of the game: most wins, then fewer losses, then more draws. All time or this week.
+export async function coliseumRanking(weekly: boolean): Promise<RankedFighter[]> {
+  const [row] = await prisma.$queryRaw<{ board: string }[]>(Prisma.sql`SELECT mu_plugins.coliseum_leaderboard(NULL, ${weekly})::text AS board`);
+  return (JSON.parse(row.board) as { ranking?: RankedFighter[] }).ranking ?? [];
+}
+
+export type RankedClimber = { name: string; classNumber: number; score: number; position: number };
+
+// The Infinite Tower board of the game: the highest floor, then whoever got there first.
+export async function towerRanking(): Promise<RankedClimber[]> {
+  const [row] = await prisma.$queryRaw<{ board: string }[]>(Prisma.sql`SELECT mu_plugins.tower_leaderboard(NULL)::text AS board`);
+  return (JSON.parse(row.board) as { ranking?: RankedClimber[] }).ranking ?? [];
+}

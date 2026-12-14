@@ -7,6 +7,8 @@ const boards = [
   ["/ranking/guilds", "Guilds", "Guilds", "Guilds"],
   ["/ranking/pk", "PK", "PK", "PK"],
   ["/ranking/bosses", "Bosses", "Bosses", "Jefes"],
+  ["/ranking/coliseum", "Coliseu", "Coliseum", "Coliseo"],
+  ["/ranking/tower", "Torre Infinita", "Infinite Tower", "Torre Infinita"],
 ] as const;
 
 export function RankingNav({ language, current }: { language: Language; current: (typeof boards)[number][0] }) {

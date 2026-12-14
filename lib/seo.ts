@@ -65,13 +65,21 @@ const pages = {
     ["Ranking de bosses", "Boss rankings", "Ranking de jefes"],
     ["Veja quem mais pontuou derrotando os bosses do Mekka MU, no geral e na semana.", "See who has scored the most by defeating Mekka MU bosses, all time and this week.", "Consulta quién ha sumado más puntos derrotando a los jefes de Mekka MU, en total y en la semana."],
   ],
+  "/ranking/coliseum": [
+    ["Ranking do Coliseu", "Coliseum rankings", "Ranking del Coliseo"],
+    ["Veja quem mais venceu lutas no Coliseu do Mekka MU, no geral e na semana.", "See who has won the most Coliseum fights in Mekka MU, all time and this week.", "Consulta quién ha ganado más peleas en el Coliseo de Mekka MU, en total y en la semana."],
+  ],
+  "/ranking/tower": [
+    ["Ranking da Torre Infinita", "Infinite Tower rankings", "Ranking de la Torre Infinita"],
+    ["Veja quem chegou mais alto na Torre Infinita do Mekka MU.", "See who has climbed highest in the Mekka MU Infinite Tower.", "Consulta quién ha llegado más alto en la Torre Infinita de Mekka MU."],
+  ],
   "/vip": [
     ["Planos VIP", "VIP plans", "Planes VIP"],
     ["Compare os planos VIP do Mekka MU e conheça os sete dias de Bronze grátis para novas contas.", "Compare Mekka MU VIP plans and learn about seven free days of Bronze for new accounts.", "Compara los planes VIP de Mekka MU y conoce los siete días de Bronce gratis para cuentas nuevas."],
   ],
   "/guides": [
     ["Guias de MU Online", "MU Online guides", "Guías de MU Online"],
-    ["Aprenda a evoluir seu personagem, distribuir pontos, fazer missões de classe e criar asas no Mekka MU.", "Learn how to level up, allocate stats, complete class quests and craft wings in Mekka MU.", "Aprende a subir de nivel, repartir atributos, hacer misiones de clase y crear alas en Mekka MU."],
+    ["Aprenda a evoluir seu personagem, distribuir pontos, fazer missões de classe, criar asas e jogar o Coliseu, a Torre Infinita e a Santa Village no Mekka MU.", "Learn how to level up, allocate stats, complete class quests, craft wings and play the Coliseum, the Infinite Tower and Santa Village in Mekka MU.", "Aprende a subir de nivel, repartir atributos, hacer misiones de clase, crear alas y jugar el Coliseo, la Torre Infinita y Santa Village en Mekka MU."],
   ],
 } as const;
 

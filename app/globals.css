@@ -320,3 +320,6 @@ p.reset-allowance-note, .balance-grid dd.reset-allowance-note {
 .castle-owner { margin: 1rem 0; padding: .8rem 1rem; border: 1px solid #e1a85d; border-radius: .3rem; background: #2c1d17; }
 .castle-owner h2 { margin: 0 0 .3rem; font-size: 1rem; color: #ffe0a4; }
 .castle-owner p { margin: 0; }
+.new-events { margin-top: clamp(1.5rem, 4vw, 3rem); }
+.new-events .boss-list p { margin-top: .4rem; }
+.new-events .boss-list a { color: #efd29b; text-decoration: underline; }

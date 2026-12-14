@@ -4,6 +4,7 @@ import { getLanguage } from "@/lib/serverLanguage";
 import { liveWorldActivities, worldEvents } from "@/lib/serverFacts";
 import { EventClock, EventCountdown } from "./eventCountdown";
 import { RefreshServerData } from "../_components/refreshServerData";
+import { NewEvents } from "../_components/newEvents";
 
 export function generateMetadata() {
   return publicPageMetadata("/events");
@@ -57,6 +58,7 @@ export default async function EventsPage() {
         <h1>{t("Eventos e horários", "Event schedule", "Eventos y horarios")}</h1>
         <p>{t("Agenda do canal principal. Use o relógio no cabeçalho como referência para os horários.", "Main channel schedule. Use the clock in the header as a reference for event times.", "Agenda del canal principal. Usa el reloj del encabezado como referencia.")}</p>
       </section>
+      <NewEvents language={language} />
       <section className="panel" aria-labelledby="bosses-title">
         <h2 id="bosses-title">{t("Chefes no mapa", "World bosses", "Jefes del mapa")}</h2>
         <ul className="boss-list">

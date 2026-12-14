@@ -8,6 +8,7 @@ import { experienceRate } from "@/lib/serverFacts";
 import { DesktopPlatforms } from "./_components/desktopPlatforms";
 import { RefreshServerData } from "./_components/refreshServerData";
 import { WHATSAPP_GROUP_URL } from "./_components/releaseNotes";
+import { NewEvents } from "./_components/newEvents";
 
 export function generateMetadata() {
   return publicPageMetadata("/");
@@ -61,6 +62,7 @@ export default async function Home() {
           <p>{t("Taxa de experiência do servidor.", "Server experience rate.", "Tasa de experiencia del servidor.")}</p>
         </li>}
       </ul>
+      <NewEvents language={language} />
     </>
   );
 }
