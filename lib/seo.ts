@@ -77,9 +77,17 @@ const pages = {
     ["Planos VIP", "VIP plans", "Planes VIP"],
     ["Compare os planos VIP do Mekka MU e conheça os sete dias de Bronze grátis para novas contas.", "Compare Mekka MU VIP plans and learn about seven free days of Bronze for new accounts.", "Compara los planes VIP de Mekka MU y conoce los siete días de Bronce gratis para cuentas nuevas."],
   ],
+  "/drops": [
+    ["Pesquisa de drops", "Drop search", "Búsqueda de drops"],
+    ["Descubra quais monstros dropam cada item no Mekka MU, em que mapas e com que nível, e o que cada monstro pode dropar.", "Find out which monsters drop each item in Mekka MU, on which maps and at which level, and what each monster can drop.", "Descubre qué monstruos dropean cada objeto en Mekka MU, en qué mapas y con qué nivel, y qué puede dropear cada monstruo."],
+  ],
+  "/balance": [
+    ["Balanceamento (em breve)", "Balance (coming soon)", "Balance (próximamente)"],
+    ["O balanceamento das classes do Mekka MU será publicado aqui.", "Mekka MU's class balance will be published here.", "El balance de clases de Mekka MU se publicará aquí."],
+  ],
   "/guides": [
     ["Guias de MU Online", "MU Online guides", "Guías de MU Online"],
-    ["Aprenda a evoluir seu personagem, distribuir pontos, fazer missões de classe, criar asas e jogar o Coliseu, a Torre Infinita e a Santa Village no Mekka MU.", "Learn how to level up, allocate stats, complete class quests, craft wings and play the Coliseum, the Infinite Tower and Santa Village in Mekka MU.", "Aprende a subir de nivel, repartir atributos, hacer misiones de clase, crear alas y jugar el Coliseo, la Torre Infinita y Santa Village en Mekka MU."],
+    ["Aprenda a evoluir seu personagem, distribuir pontos, fazer missões de classe, criar asas e jogar o Coliseu, a Torre Infinita, o Cassino e o Jogo do Bicho no Mekka MU.", "Learn how to level up, allocate stats, complete class quests, craft wings and play the Coliseum, the Infinite Tower, the Casino and the Jogo do Bicho in Mekka MU.", "Aprende a subir de nivel, repartir atributos, hacer misiones de clase, crear alas y jugar el Coliseo, la Torre Infinita, el Casino y el Jogo do Bicho en Mekka MU."],
   ],
 } as const;
 

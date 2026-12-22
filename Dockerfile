@@ -15,6 +15,7 @@ COPY --from=build --chown=node:node /app/package.json /app/next.config.js ./
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/.next ./.next
 COPY --from=build --chown=node:node /app/public/img/mekka-mu-online-classica.png ./public/img/mekka-mu-online-classica.png
+COPY --from=build --chown=node:node /app/public/img/game ./public/img/game
 USER node
 EXPOSE 3000
 CMD ["node", "node_modules/next/dist/bin/next", "start", "--hostname", "0.0.0.0"]

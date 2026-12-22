@@ -21,6 +21,8 @@ export default function Navbar({ language, zone }: { language: Language; zone: s
           <Link href={localizedPath("/ranking", language)}>Ranking</Link>
           <Link href={localizedPath("/vip", language)}>VIP</Link>
           <Link href={localizedPath("/guides", language)}>{t("Guias", "Guides", "Guías")}</Link>
+          <Link href={localizedPath("/drops", language)}>Drops</Link>
+          <Link href={localizedPath("/balance", language)}>{t("Balanceamento", "Balance", "Balance")} <small className="nav-soon">{t("em breve", "soon", "pronto")}</small></Link>
           <Link href="/account">{t("Minha conta", "My account", "Mi cuenta")}</Link>
           {zone && <ServerClock zone={zone} initialTime={Date.now()} label={t("Hora do servidor", "Server time", "Hora del servidor")} />}
           <LanguagePicker language={language} />

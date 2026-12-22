@@ -1,10 +1,15 @@
 import { copy, type Language } from "@/lib/language";
 
+/** The guides index groups the guides by these (owner, 22 December 2026: much better guides). */
+export type GuideCategory = "eventos" | "sistemas" | "evolucao";
+
 export function guideArticles(language: Language) {
   const t = (pt: string, en: string, es: string) => copy(language, pt, en, es);
   return [
     {
       slug: "conquistas",
+      category: "sistemas" as GuideCategory,
+      images: ["/img/game/vip-novo-conquistas.jpg", "/img/game/vip-novo-conquistas.jpg"] as string[],
       title: t("Conquistas e títulos", "Achievements and titles", "Logros y títulos"),
       summary: t("Junte estrelas, resgate joias e WCoin e mostre um título acima do nome.", "Collect stars, claim jewels and WCoin and show a title above your name.", "Junta estrellas, reclama joyas y WCoin y muestra un título sobre tu nombre."),
       steps: [
@@ -18,6 +23,8 @@ export function guideArticles(language: Language) {
     },
     {
       slug: "coliseu",
+      category: "eventos" as GuideCategory,
+      images: ["/img/game/coliseu-4-rodada.jpg", "/img/game/coliseu.jpg", "/img/game/coliseu-5-vitoria.jpg", "/img/game/coliseu-r2-6-espectadores-apostas.jpg"] as string[],
       title: t("Coliseu: lutas PvP com aposta", "Coliseum: PvP fights with stakes", "Coliseo: peleas PvP con apuestas"),
       summary: t("Desafie outro jogador, aposte WCoin e assista às lutas.", "Challenge another player, bet WCoin and watch the fights.", "Desafía a otro jugador, apuesta WCoin y mira las peleas."),
       steps: [
@@ -29,6 +36,8 @@ export function guideArticles(language: Language) {
     },
     {
       slug: "torre-infinita",
+      category: "eventos" as GuideCategory,
+      images: ["/img/game/torre-dungeon-salao.jpg", "/img/game/torre-janela.jpg", "/img/game/torre-dungeon-minimapa.jpg", "", "/img/game/torre-aviso-andar-vencido.jpg"] as string[],
       title: t("Torre Infinita", "Infinite Tower", "Torre Infinita"),
       summary: t("Suba andar por andar sozinho ou em grupo e ganhe prêmios na primeira vitória.", "Climb floor by floor alone or with your party and earn prizes on your first clear.", "Sube piso a piso en solitario o en grupo y gana premios en la primera victoria."),
       steps: [
@@ -41,6 +50,8 @@ export function guideArticles(language: Language) {
     },
     {
       slug: "cassino",
+      category: "eventos" as GuideCategory,
+      images: [] as string[],
       title: t("Cassino do Moss", "Moss's casino", "Casino de Moss"),
       summary: t("Gire a roleta do Moss em Elbeland e leve joias, pacotes, WCoin e itens Excellent.", "Spin Moss's wheel in Elbeland for jewels, bundles, WCoin and Excellent items.", "Gira la ruleta de Moss en Elbeland por joyas, paquetes, WCoin e ítems Excellent."),
       steps: [
@@ -52,6 +63,8 @@ export function guideArticles(language: Language) {
     },
     {
       slug: "jogo-do-bicho",
+      category: "eventos" as GuideCategory,
+      images: ["/img/game/bicho-sorteio-11h.jpg", "/img/game/bicho-aviso-5min.jpg"] as string[],
       title: t("Jogo do Bicho", "Jogo do Bicho", "Jogo do Bicho"),
       summary: t("Aposte WCoin num dos 25 bichos. Quatro sorteios por dia e o bicho certo paga 15 vezes.", "Bet WCoin on one of 25 animals. Four draws a day and the right animal pays 15 times.", "Apuesta WCoin a uno de los 25 animales. Cuatro sorteos al día y el animal correcto paga 15 veces."),
       steps: [
@@ -62,17 +75,59 @@ export function guideArticles(language: Language) {
       ],
     },
     {
-      slug: "santa-village",
-      title: t("Santa Village: presente diário e buffs", "Santa Village: daily gift and buffs", "Santa Village: regalo diario y buffs"),
-      summary: t("Como entrar na vila, pegar os 30 WCoin do dia e os buffs dos Little Santas.", "How to enter the village, collect the daily 30 WCoin and the Little Santas' buffs.", "Cómo entrar en la aldea, recoger los 30 WCoin del día y los buffs de los Little Santas."),
+      slug: "spots",
+      category: "sistemas" as GuideCategory,
+      images: ["/img/game/spots.jpg"] as string[],
+      title: t("Spots: rota automática até a caça", "Spots: auto-route to your hunt", "Spots: ruta automática hasta la caza"),
+      summary: t("Escolha um mapa, veja os monstros com nível e coordenadas e deixe o personagem andar até lá.", "Pick a map, see the monsters with level and coordinates and let your character walk there.", "Elige un mapa, mira los monstruos con nivel y coordenadas y deja que el personaje camine hasta allí."),
       steps: [
-        [t("Entrada", "Entrance", "Entrada"), t("O Invitation to Santa Village cai de qualquer monstro, com 10 usos. Clique com o botão direito no convite para entrar na vila.", "The Invitation to Santa Village drops from any monster, with 10 uses. Right-click the invitation to enter the village.", "La Invitation to Santa Village cae de cualquier monstruo, con 10 usos. Haz clic derecho en la invitación para entrar en la aldea.")],
-        [t("Presente do Papai Noel", "Santa Claus's gift", "Regalo de Papá Noel"), t("Fale com o Papai Noel (213, 25) para ganhar 30 WCoin, uma vez por conta por dia (horário de Brasília).", "Talk to Santa Claus (213, 25) to get 30 WCoin, once per account per day (Brasília time).", "Habla con Papá Noel (213, 25) para recibir 30 WCoin, una vez por cuenta al día (hora de Brasilia).")],
-        [t("Buffs dos Little Santas", "Little Santas' buffs", "Buffs de los Little Santas"), t("Cada Little Santa dá um buff de 30 minutos: amarelo velocidade de ataque, verde vida máxima, vermelho dano, azul mana máxima, branco defesa e preto recuperação de AG. O laranja enche a vida e o rosa enche a mana. Os buffs somem ao sair do jogo.", "Each Little Santa gives a 30-minute buff: yellow attack speed, green maximum life, red damage, blue maximum mana, white defense and black AG recovery. Orange refills life and pink refills mana. The buffs end when you log out.", "Cada Little Santa da un buff de 30 minutos: amarillo velocidad de ataque, verde vida máxima, rojo daño, azul maná máximo, blanco defensa y negro recuperación de AG. El naranja llena la vida y el rosa llena el maná. Los buffs terminan al salir del juego.")],
+        [t("Abrir", "Open", "Abrir"), t("Aperte S ou clique em Spots na lateral direita do jogo. A tecla S abre os Spots mesmo com o inventário aberto.", "Press S or click Spots on the game's right side rail. S opens the Spots even with the inventory open.", "Pulsa S o haz clic en Spots en la barra lateral derecha del juego. La S abre los Spots incluso con el inventario abierto.")],
+        [t("Escolher o mapa", "Pick the map", "Elegir el mapa"), t("No seletor de mapa aparecem todos os spots daquele mapa, com o monstro, o nível e as coordenadas. Vulcanus tem dezenas de spots reforçados para o fim de jogo.", "The map picker lists every spot of that map, with the monster, its level and the coordinates. Vulcanus has dozens of reinforced endgame spots.", "El selector de mapa lista todos los spots de ese mapa, con el monstruo, el nivel y las coordenadas. Vulcanus tiene decenas de spots reforzados para el final del juego.")],
+        [t("Ir", "Go", "Ir"), t("Clique em Ir: o personagem anda sozinho até o spot, atravessando o mapa. Clique em Parar a qualquer momento. Chegando lá, ligue o MU Helper para caçar.", "Click Go: your character walks to the spot on its own, across the map. Click Stop at any time. Once there, turn on the MU Helper to hunt.", "Pulsa Ir: el personaje camina solo hasta el spot, cruzando el mapa. Pulsa Parar cuando quieras. Al llegar, activa el MU Helper para cazar.")],
+        [t("Favoritos", "Favourites", "Favoritos"), t("A estrela marca o spot como favorito. Os favoritos ficam no topo da janela, prontos para o próximo login.", "The star marks a spot as a favourite. Favourites stay at the top of the window, ready for your next login.", "La estrella marca el spot como favorito. Los favoritos quedan arriba de la ventana, listos para el próximo inicio de sesión.")],
+      ],
+    },
+    {
+      slug: "skins",
+      category: "sistemas" as GuideCategory,
+      images: ["/img/game/guarda-roupa-armas.jpg", "/img/game/elf-divine-vermelha-arco.jpg", "/img/game/rf-armadura-vermelha.jpg", "/img/game/guarda-roupa-armadura.jpg"] as string[],
+      title: t("Skins de cor", "Colour skins", "Skins de color"),
+      summary: t("Pinte asa, capa, armadura e armas com as cores da sua conta. Só visual, todo mundo vê.", "Paint wings, cape, armour and weapons with your account's colours. Looks only, everyone sees it.", "Pinta alas, capa, armadura y armas con los colores de tu cuenta. Solo visual, todos lo ven."),
+      steps: [
+        [t("Comprar uma cor", "Buy a colour", "Comprar un color"), t("Na Loja WCoin, categoria Skins, cada cor custa 3.000 WCoin: Vermelho, Azul, Dourado, Verde, Rosa, Branco e Preto. A cor é da conta, para sempre, e vale em todos os personagens.", "In the WCoin Shop, Skins category, each colour costs 3,000 WCoin: Red, Blue, Gold, Green, Pink, White and Black. The colour belongs to the account forever and works on every character.", "En la Tienda WCoin, categoría Skins, cada color cuesta 3.000 WCoin: Rojo, Azul, Dorado, Verde, Rosa, Blanco y Negro. El color es de la cuenta, para siempre, y vale en todos los personajes.")],
+        [t("Guarda-roupa", "Wardrobe", "Guardarropa"), t("Abra o inventário (V) e clique em Skin. Escolha uma cor para cada parte: asa e capa, armadura, e armas com escudos e livros. Original volta às cores do item.", "Open the inventory (V) and click Skin. Pick a colour for each part: wings and cape, armour, and weapons with shields and books. Original restores the item's colours.", "Abre el inventario (V) y pulsa Skin. Elige un color para cada parte: alas y capa, armadura, y armas con escudos y libros. Original vuelve a los colores del objeto.")],
+        [t("O que muda", "What changes", "Qué cambia"), t("Só a aparência. O brilho de nível e de Excellent acompanha a cor. Atributos, opções e valor do item não mudam.", "Only the looks. Level and Excellent shine follow the colour. Attributes, options and the item's value don't change.", "Solo la apariencia. El brillo de nivel y Excellent sigue el color. Atributos, opciones y valor del objeto no cambian.")],
+      ],
+    },
+    {
+      slug: "gens",
+      category: "eventos" as GuideCategory,
+      images: ["/img/game/gens-bonus-buff.jpg"] as string[],
+      title: t("Gens e Vulcanus", "Gens and Vulcanus", "Gens y Vulcanus"),
+      summary: t("Duprian contra Vanert numa guerra semanal em Vulcanus. Quem vence ganha mais experiência e drop a semana toda.", "Duprian against Vanert in a weekly war in Vulcanus. The winner gets more experience and drops all week.", "Duprian contra Vanert en una guerra semanal en Vulcanus. Quien gana recibe más experiencia y drop toda la semana."),
+      steps: [
+        [t("Entrar numa gens", "Join a gens", "Unirse a una gens"), t("Duprian fica em Lorencia (144, 127) e Vanert em Noria (167, 100). Em guild, quem escolhe é o mestre da guild, e os membros seguem a gens dele.", "Duprian is in Lorencia (144, 127) and Vanert in Noria (167, 100). In a guild, the guild master chooses and members follow their gens.", "Duprian está en Lorencia (144, 127) y Vanert en Noria (167, 100). En una guild, elige el maestro de la guild y los miembros siguen su gens.")],
+        [t("Vulcanus", "Vulcanus", "Vulcanus"), t("Mapa de PK livre com os monstros mais fortes do jogo (nível 150 a 184) e spots reforçados. Cada 10 monstros mortos ali dão 1 ponto de contribuição, além dos pontos de PvP.", "A free PK map with the strongest monsters in the game (level 150 to 184) and reinforced spots. Every 10 monsters killed there give 1 contribution point, besides PvP points.", "Mapa de PK libre con los monstruos más fuertes del juego (nivel 150 a 184) y spots reforzados. Cada 10 monstruos muertos allí dan 1 punto de contribución, además de los puntos de PvP.")],
+        [t("Guerra semanal", "Weekly war", "Guerra semanal"), t("De segunda a domingo, todo ponto ganho soma para a sua gens. A gens com mais pontos ganha, na semana seguinte, +20% de experiência e +10% de drop para os seus membros. O placar fica na guia Eventos do jogo.", "From Monday to Sunday, every point earned adds to your gens. The gens with the most points gets +20% experience and +10% drops for its members the following week. The score is on the game's Events tab.", "De lunes a domingo, cada punto ganado suma para tu gens. La gens con más puntos recibe, la semana siguiente, +20% de experiencia y +10% de drop para sus miembros. El marcador está en la pestaña Eventos del juego.")],
+        [t("Caixas da gens", "Gens boxes", "Cajas de la gens"), t("A recompensa mensal por posição vem em caixas com pacotes de joias de 10, 20 ou 30.", "The monthly rank reward comes in boxes with jewel bundles of 10, 20 or 30.", "La recompensa mensual por rango viene en cajas con paquetes de joyas de 10, 20 o 30.")],
+      ],
+    },
+    {
+      slug: "bau-e-joias",
+      category: "sistemas" as GuideCategory,
+      images: ["/img/game/bau-depois-agrupar.jpg", "/img/game/lahap-depois-agrupar.jpg", "/img/game/bau-organizar-nome.jpg"] as string[],
+      title: t("Baú, abas e agrupar joias", "Vault, tabs and grouping jewels", "Baúl, pestañas y agrupar joyas"),
+      summary: t("Até 5 baús por conta, joias soltas viram pacotes e bolsa e baú se organizam num clique.", "Up to 5 vaults per account, loose jewels become bundles and bag and vault tidy up in one click.", "Hasta 5 baúles por cuenta, las joyas sueltas se vuelven paquetes y mochila y baúl se ordenan en un clic."),
+      steps: [
+        [t("Abas do baú", "Vault tabs", "Pestañas del baúl"), t("O baú do Baz (Lorencia, 147, 145) tem o principal e até 4 abas, cada uma com 120 espaços. Cada aba vem de um Vault Expansion Certificate da Loja WCoin. O zen do baú é um só para todas as abas.", "Baz's vault (Lorencia, 147, 145) has the main one and up to 4 tabs, each with 120 slots. Each tab comes from a Vault Expansion Certificate in the WCoin Shop. The vault's zen is shared by all tabs.", "El baúl de Baz (Lorencia, 147, 145) tiene el principal y hasta 4 pestañas, cada una con 120 espacios. Cada pestaña viene de un Vault Expansion Certificate de la Tienda WCoin. El zen del baúl es uno solo para todas las pestañas.")],
+        [t("Agrupar joias", "Group jewels", "Agrupar joyas"), t("No Lahap (Lorencia, 150, 144) ou no botão Agrupar do baú, as joias soltas e os pacotes menores viram pacotes maiores: um pacote de 10 e um de 20 fazem um de 30.", "At Lahap (Lorencia, 150, 144) or with the vault's Group button, loose jewels and smaller bundles become bigger ones: a bundle of 10 and one of 20 make a 30.", "En Lahap (Lorencia, 150, 144) o con el botón Agrupar del baúl, las joyas sueltas y los paquetes menores se vuelven paquetes mayores: uno de 10 y uno de 20 hacen uno de 30.")],
+        [t("Organizar", "Arrange", "Ordenar"), t("O botão ⇅ do inventário e o Organizar do baú juntam os itens por nome, com as joias e os pacotes lado a lado.", "The inventory's ⇅ button and the vault's Arrange put items together by name, with jewels and bundles side by side.", "El botón ⇅ del inventario y el Ordenar del baúl juntan los objetos por nombre, con joyas y paquetes lado a lado.")],
       ],
     },
     {
       slug: "primeiros-passos",
+      category: "evolucao" as GuideCategory,
+      images: ["/img/game/heroes.jpg"] as string[],
       title: t("Primeiros passos no Mekka MU", "Getting started in Mekka MU", "Primeros pasos en Mekka MU"),
       summary: t("Da criação da conta ao primeiro reset.", "From account creation to your first reset.", "Desde crear la cuenta hasta el primer reset."),
       steps: [
@@ -83,6 +138,8 @@ export function guideArticles(language: Language) {
     },
     {
       slug: "segunda-classe",
+      category: "evolucao" as GuideCategory,
+      images: [] as string[],
       title: t("Quest da segunda classe e Marlon", "Second class quest and Marlon", "Misión de segunda clase y Marlon"),
       summary: t("Como começar com Sebina e continuar com Marlon.", "Start with Sebina and continue with Marlon.", "Cómo empezar con Sebina y continuar con Marlon."),
       steps: [
@@ -93,6 +150,8 @@ export function guideArticles(language: Language) {
     },
     {
       slug: "terceira-classe",
+      category: "evolucao" as GuideCategory,
+      images: [] as string[],
       title: t("Terceira classe com Priest Devin", "Third class with Priest Devin", "Tercera clase con Priest Devin"),
       summary: t("Os três passos da evolução e quando cada um libera.", "The three stages and when they unlock.", "Las tres etapas y cuándo se desbloquean."),
       steps: [
@@ -103,6 +162,8 @@ export function guideArticles(language: Language) {
     },
     {
       slug: "asas",
+      category: "evolucao" as GuideCategory,
+      images: [] as string[],
       title: t("Como fazer asas na Chaos Machine", "Making wings at the Chaos Machine", "Cómo crear alas en la Chaos Machine"),
       summary: t("O caminho da arma Chaos às asas de terceiro nível.", "From your Chaos weapon to third-tier wings.", "De un arma Chaos a las alas de tercer nivel."),
       steps: [
@@ -113,6 +174,8 @@ export function guideArticles(language: Language) {
     },
     {
       slug: "atributos",
+      category: "evolucao" as GuideCategory,
+      images: [] as string[],
       title: t("Distribuição de pontos por classe", "Stat allocation by class", "Distribución de puntos por clase"),
       summary: t("Prioridades e variações para as sete classes.", "Priorities and variants for all seven classes.", "Prioridades y variantes para las siete clases."),
       steps: [
