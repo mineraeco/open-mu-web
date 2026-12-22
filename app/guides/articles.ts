@@ -40,6 +40,28 @@ export function guideArticles(language: Language) {
       ],
     },
     {
+      slug: "cassino",
+      title: t("Cassino do Moss", "Moss's casino", "Casino de Moss"),
+      summary: t("Gire a roleta do Moss em Elbeland e leve joias, pacotes, WCoin e itens Excellent.", "Spin Moss's wheel in Elbeland for jewels, bundles, WCoin and Excellent items.", "Gira la ruleta de Moss en Elbeland por joyas, paquetes, WCoin e ítems Excellent."),
+      steps: [
+        [t("Onde fica", "Where", "Dónde"), t("Fale com Moss The Merchant em Elbeland (22, 225). A janela do cassino abre na hora.", "Talk to Moss The Merchant in Elbeland (22, 225). The casino window opens right away.", "Habla con Moss The Merchant en Elbeland (22, 225). La ventana del casino se abre al instante.")],
+        [t("Quanto custa", "Cost", "Costo"), t("Cada giro custa 25 WCoin. Dá para girar 1, 10, 50 ou 100 vezes de uma vez, e os prêmios vão direto para a mochila.", "Each spin costs 25 WCoin. You can spin 1, 10, 50 or 100 times at once, and the prizes go straight to your bag.", "Cada giro cuesta 25 WCoin. Puedes girar 1, 10, 50 o 100 veces de una vez, y los premios van directo a la mochila.")],
+        [t("Prêmios", "Prizes", "Premios"), t("WCoin (de 5 até 1.000), joias Bless, Soul, Life, Chaos e Creation, pacotes de joias, Billion Coin e, mais raros, itens Excellent de fim de jogo e itens Excellent com 5 sockets. As armas saem sempre com habilidade.", "WCoin (from 5 up to 1,000), Bless, Soul, Life, Chaos and Creation jewels, jewel bundles, Billion Coins and, rarer, endgame Excellent items and Excellent items with 5 sockets. Weapons always come with their skill.", "WCoin (de 5 hasta 1.000), joyas Bless, Soul, Life, Chaos y Creation, paquetes de joyas, Billion Coin y, más raros, ítems Excellent de fin de juego e ítems Excellent con 5 sockets. Las armas salen siempre con habilidad.")],
+        [t("Conquista", "Achievement", "Logro"), t("O WCoin gasto nos giros conta para a conquista Viciado no Tigrinho, que dá +2% de Zen.", "WCoin spent on spins counts for the Slot Machine Addict achievement, which gives +2% Zen.", "El WCoin gastado en giros cuenta para el logro Adicto al Tragamonedas, que da +2% de Zen.")],
+      ],
+    },
+    {
+      slug: "jogo-do-bicho",
+      title: t("Jogo do Bicho", "Jogo do Bicho", "Jogo do Bicho"),
+      summary: t("Aposte WCoin num dos 25 bichos. Quatro sorteios por dia e o bicho certo paga 15 vezes.", "Bet WCoin on one of 25 animals. Four draws a day and the right animal pays 15 times.", "Apuesta WCoin a uno de los 25 animales. Cuatro sorteos al día y el animal correcto paga 15 veces."),
+      steps: [
+        [t("Onde fica", "Where", "Dónde"), t("Fale com o Bicheiro no bar de Lorencia (122, 123).", "Talk to the Bicheiro in the bar of Lorencia (122, 123).", "Habla con el Bicheiro en el bar de Lorencia (122, 123).")],
+        [t("Como apostar", "How to bet", "Cómo apostar"), t("Escolha um dos 25 bichos (cada um tem 4 dezenas, de 01 a 00) e o valor, a partir de 10 WCoin. Cada conta aposta até 5.000 WCoin por dia, somando todos os personagens.", "Pick one of the 25 animals (each owns 4 numbers, from 01 to 00) and the amount, from 10 WCoin. Each account bets up to 5,000 WCoin a day, over all its characters.", "Elige uno de los 25 animales (cada uno tiene 4 números, de 01 a 00) y el valor, desde 10 WCoin. Cada cuenta apuesta hasta 5.000 WCoin al día, sumando todos sus personajes.")],
+        [t("Sorteios", "Draws", "Sorteos"), t("Quatro por dia: 4h, 10h, 16h e 22h (Brasília). Cinco minutos antes aparece um aviso na tela; as apostas fecham na hora do sorteio e reabrem um minuto depois para o próximo.", "Four a day: 4h, 10h, 16h and 22h (Brasília). Five minutes before, a warning shows on screen; bets close at the draw and open again a minute later for the next one.", "Cuatro al día: 4h, 10h, 16h y 22h (Brasilia). Cinco minutos antes aparece un aviso en pantalla; las apuestas cierran en el sorteo y reabren un minuto después para el siguiente.")],
+        [t("Prêmio", "Prize", "Premio"), t("Sai um número de 00 a 99. Se for de uma das dezenas do seu bicho, você ganha 15 vezes o que apostou, direto na conta. O WCoin apostado conta para a conquista Sonhei com o Bicho.", "A number from 00 to 99 is drawn. If it is one of your animal's numbers, you win 15 times your bet, straight to your account. WCoin bet counts for the Dreamed of the Animal achievement.", "Sale un número de 00 a 99. Si es de uno de los números de tu animal, ganas 15 veces lo apostado, directo en la cuenta. El WCoin apostado cuenta para el logro Soñé con el Animal.")],
+      ],
+    },
+    {
       slug: "santa-village",
       title: t("Santa Village: presente diário e buffs", "Santa Village: daily gift and buffs", "Santa Village: regalo diario y buffs"),
       summary: t("Como entrar na vila, pegar os 30 WCoin do dia e os buffs dos Little Santas.", "How to enter the village, collect the daily 30 WCoin and the Little Santas' buffs.", "Cómo entrar en la aldea, recoger los 30 WCoin del día y los buffs de los Little Santas."),

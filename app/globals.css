@@ -323,3 +323,49 @@ p.reset-allowance-note, .balance-grid dd.reset-allowance-note {
 .new-events { margin-top: clamp(1.5rem, 4vw, 3rem); }
 .new-events .boss-list p { margin-top: .4rem; }
 .new-events .boss-list a { color: #efd29b; text-decoration: underline; }
+
+/* MekkaMU, 22 December 2026: the launch home page (owner). */
+.home-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .8rem; margin: 2rem 0 1.25rem; }
+.home-stats > div { padding: .9rem 1rem; border: 1px solid #754d3a; border-radius: .5rem; background: #21171bed; }
+.home-stats dt { color: #d4c2b3; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; }
+.home-stats dd { margin: .2rem 0 0; color: #f6d38f; font: 700 clamp(1.3rem, 3vw, 1.8rem) Georgia, serif; }
+.home-section { margin-top: 1.25rem; }
+.home-section h2 { color: #f6d38f; font: 700 clamp(1.5rem, 3vw, 2.2rem)/1.15 Georgia, serif; }
+.section-kicker { color: #e9ab74; font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; margin: 0 0 .35rem; }
+.section-lead { color: #d4c2b3; margin-top: .6rem; max-width: 62ch; }
+.section-note { color: #bdab9d; font-size: .9rem; margin-top: .9rem; }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; }
+.section-head a, .home-section li > a { color: #f8cf92; }
+.feature-grid { list-style: none; padding: 0; margin-top: 1.25rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .9rem; }
+.feature-grid li { display: grid; align-content: start; gap: .4rem; padding: 1rem; border: 1px solid #674437; border-radius: .4rem; background: #1a1215; }
+.feature-grid h3 { color: #f6d38f; font-weight: 700; font-size: 1.05rem; }
+.feature-grid p { color: #d4c2b3; font-size: .92rem; line-height: 1.45; }
+.feature-icon { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 1px solid #86624d; border-radius: .35rem; background: #2b1e1c; color: #f6d38f; font-size: 1.2rem; }
+.event-cards { list-style: none; padding: 0; margin-top: 1.1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .8rem; }
+.event-cards li { padding: .9rem 1rem; border: 1px solid #674437; border-radius: .4rem; background: #1a1215; }
+.event-cards h3 { color: #f6d38f; font-weight: 700; }
+.event-starts { color: #d4c2b3; margin: .35rem 0 .15rem; }
+.event-starts .event-countdown { color: #ffe1a6; font-weight: 700; font-variant-numeric: tabular-nums; }
+.event-cards small { color: #bdab9d; }
+.npc-table code { color: #f6d38f; font-variant-numeric: tabular-nums; }
+.top-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.top-grid h3 { color: #e6b980; font-weight: 700; margin-bottom: .4rem; }
+.top-list { list-style: none; padding: 0; counter-reset: top; }
+.top-list li { counter-increment: top; display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .55rem 0; border-bottom: 1px solid #674437; }
+.top-list li::before { content: counter(top); color: #f6d38f; font: 700 1.1rem Georgia, serif; min-width: 1.3rem; }
+.top-list span { flex: 1; display: grid; min-width: 0; overflow-wrap: anywhere; }
+.top-list small { color: #bdab9d; font-size: .8rem; }
+.top-list b { color: #f6d38f; white-space: nowrap; font-size: .9rem; }
+.step-grid { list-style: none; padding: 0; margin-top: 1.1rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+.step-grid li { display: grid; align-content: start; gap: .45rem; padding: 1rem; border: 1px solid #674437; border-radius: .4rem; background: #1a1215; }
+.step-number { color: #e9ab74; font: 700 1.6rem Georgia, serif; }
+.step-grid h3 { color: #f6d38f; font-weight: 700; }
+.step-grid p { color: #d4c2b3; font-size: .92rem; }
+.vip-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; background: linear-gradient(120deg, #2e1f19, #21171b); }
+.faq-list { margin-top: 1rem; display: grid; gap: .5rem; }
+.faq-list details { border: 1px solid #674437; border-radius: .4rem; background: #1a1215; padding: .8rem 1rem; }
+.faq-list summary { cursor: pointer; color: #f6d38f; font-weight: 700; }
+.faq-list p { color: #d4c2b3; margin-top: .5rem; }
+@media (max-width: 52rem) {
+  .top-grid, .step-grid { grid-template-columns: 1fr; }
+}
